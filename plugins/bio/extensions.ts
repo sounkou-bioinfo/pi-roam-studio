@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 // Zero hard package coupling: when pi-roam-quarto or pi-roam-tastefull is
 // installed alongside pi-roam-bio, Chord wires these contributions live.
 
-const quartoPluginRef = plugin("sounkou-bioinfo.workbench");
+const quartoPluginRef = plugin("sounkou-bioinfo.quarto");
 const tastefullPluginRef = plugin("sounkou-bioinfo.tastefull");
 
 export interface QuartoEngineContribution {

@@ -36,7 +36,7 @@ flowchart LR
 | Plugin | Path | Role |
 | --- | --- | --- |
 | **`sounkou-bioinfo.cas`** | [`plugins/cas`](plugins/cas) | Headless `sha256` CAS byte store, Chord `receipts` + scoped `(scope, url)` `remote-cache`, receipt-rooted GC, and HTTP 206 Range serving |
-| **`sounkou-bioinfo.workbench`** | [`plugins/quarto`](plugins/quarto) | SolveIt-style polyglot `.qmd` Workbench (Local R, crash-isolated DuckDB, `ggsql-wasm`, Colab GPU, diffs, `quarto render`, and `QuartoEngines` / `QuartoMediaRenderers` / `QuartoCellActions`) |
+| **`sounkou-bioinfo.quarto`** | [`plugins/quarto`](plugins/quarto) | SolveIt-style polyglot `.qmd` Workbench (Local R, crash-isolated DuckDB, `ggsql-wasm`, Colab GPU, diffs, `quarto render`, and `QuartoEngines` / `QuartoMediaRenderers` / `QuartoCellActions`) |
 | **`sounkou-bioinfo.tastefull`** | [`plugins/tastefull`](plugins/tastefull) | Sandboxed HTML sketches, authenticated HTTP+WebSocket live port proxy (R Shiny / Vite / Quarto autoreload), `📍` visual pins, and `TastefullCardRenderers` / `TastefullFeedbackHooks` |
 | **`sounkou-bioinfo.bio`** | [`plugins/bio`](plugins/bio) | Bioinformatics domain layer (DuckHTS `read_bcf()`, schema-driven per-contig VCF/BCF inspector, GeneBe ACMG / Open Targets / GWAS / Europe PMC / MyGene, extending Quarto & Tastefull) |
 
@@ -68,11 +68,20 @@ knitr::kable(do.call(rbind, check_rows))
 
 ## Install in any Pi Roam
 
+Browse the interactive catalog & command builder at **[sounkou-bioinfo.github.io/pi-roam-studio](https://sounkou-bioinfo.github.io/pi-roam-studio/)** (generated from [`data/plugins.json`](data/plugins.json)).
+
+Install the full suite (and toggle individual plugins with `pi-roam plugin off|on`):
+
 ```bash
 pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes
 ```
 
-Every plugin in `chord.plugins` can be toggled independently in **Settings → Plugins** (or `pi-roam plugin on|off <name>`).
+Or install a single plugin from a clone:
+
+```bash
+git clone https://github.com/sounkou-bioinfo/pi-roam-studio.git
+pi-roam plugin install ./pi-roam-studio/plugins/quarto --yes
+```
 
 ## Development & Design Decisions
 

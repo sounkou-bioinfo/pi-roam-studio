@@ -1,12 +1,13 @@
 {
   "name": "pi-roam-bio",
   "version": "1.0.0",
-  "description": "Bioinformatics plugin for Pi Roam — crash-isolated DuckDB/DuckHTS scientific tables, persistent R with inline plots, and pure-TS biomedical evidence APIs.",
+  "description": "Bioinformatics substrate for Pi Roam: crash-isolated DuckDB + DuckHTS scientific tables, session-isolated persistent R with inline ragg plots, and live biomedical evidence (Open Targets, GWAS Catalog, Europe PMC, MyGene).",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sounkou-bioinfo/pi-roam-bio.git"
+    "url": "https://github.com/sounkou-bioinfo/pi-roam-studio.git",
+    "directory": "plugins/bio"
   },
   "exports": {
     "./contract": "./contract.ts"
@@ -19,5 +20,8 @@
   },
   "devDependencies": {
     "@earendil-works/pi-roam": "*"
-  }
+  },
+  "keywords": [
+    "pi-roam-plugin"
+  ]
 }

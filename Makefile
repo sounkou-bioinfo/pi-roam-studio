@@ -1,4 +1,4 @@
-.PHONY: test check readme install shiny
+.PHONY: test check pages readme install shiny
 
 test:
 	node --test plugins/cas/test.mjs
@@ -9,8 +9,11 @@ check:
 		pi-roam plugin check "$$p"; \
 	done
 
+pages:
+	node scripts/build-pages.mjs
+
 readme:
-	quarto render README.qmd --to gfm
+	quarto render README.qmd --to gfm && python3 -c "p=open('README.md').read().lstrip('\n'); open('README.md','w').write(p)"
 
 install:
 	pi-roam plugin install . --yes && pi-roam apply

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pi Roam Studio — Plugin Catalog</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b0e14; --card:#131823; --border:#252d3d; --text:#e5e7eb; --muted:#94a3b8; --accent:#3b82f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { max-width: 1120px; margin: 0 auto; padding: 36px 20px 20px; }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 760px; margin: 0 0 20px; }
+    .builder { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+    .builder-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .cmd { display: block; background: #090c12; border: 1px solid #1e2636; border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, monospace; font-size: 12px; overflow-x: auto; white-space: pre-wrap; color: #93c5fd; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    input[type="search"] { flex: 1; min-width: 220px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+    button { background: var(--accent); color: #fff; border: 0; border-radius: 7px; padding: 7px 13px; font-weight: 600; cursor: pointer; font-size: 12px; }
+    button.ghost { background: #1e2636; color: var(--text); }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 20px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .card h2 { margin: 4px 0 2px; font-size: 19px; }
+    .card h2 a { color: #f8fafc; text-decoration: none; }
+    .card h2 a:hover { text-decoration: underline; }
+    .cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #60a5fa; font-weight: 700; }
+    .pkg { font-size: 12px; color: var(--muted); }
+    .pick { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .desc { margin: 0; font-size: 14px; color: #cbd5e1; }
+    .card img { width: 100%; border-radius: 8px; border: 1px solid #1f2735; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+    .tags li { font-size: 11px; background: #0f141e; border: 1px solid #242d3e; border-radius: 999px; padding: 3px 9px; color: #cbd5e1; }
+    .reqs { font-size: 12px; color: var(--muted); }
+    .reqs code { background: #0f141e; padding: 1px 5px; border-radius: 4px; }
+    .cmd-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #090c12; border: 1px solid #1e2636; border-radius: 8px; padding: 7px 10px; }
+    .cmd-row code { font-size: 11px; color: #cbd5e1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    footer { max-width: 1120px; margin: 0 auto; padding: 0 20px 36px; color: var(--muted); font-size: 13px; }
+    footer a { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pi Roam Studio</h1>
+    <p class="sub">Composable scientific computing, provenance CAS, polyglot Quarto notebooks, live Shiny/web previews, and bioinformatics plugins for <strong>Pi Roam</strong>. Install the whole monorepo or cherry-pick individual plugins.</p>
+    <div class="builder">
+      <div class="builder-head">
+        <strong>Install Command Builder</strong>
+        <button type="button" onclick="copyText(document.getElementById('builtCmd').textContent, this)">Copy Command</button>
+      </div>
+      <code id="builtCmd" class="cmd">pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes</code>
+    </div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Filter plugins by name, category, or capability…" oninput="filterCards()" />
+      <a href="https://github.com/sounkou-bioinfo/pi-roam-studio" target="_blank" rel="noopener"><button type="button" class="ghost">GitHub Repo</button></a>
+      <a href="https://github.com/sounkou-bioinfo/pi-roam-studio/blob/main/DESIGN-DECISIONS.md" target="_blank" rel="noopener"><button type="button" class="ghost">Design Decisions</button></a>
+    </div>
+  </header>
+  <main id="grid">
+    <article class="card" data-plugin="sounkou-bioinfo.cas" data-text="sounkou-bioinfo.cas cas generic content-addressed byte store (sha256), http 206 range serving, and observed envdescriptor / runreceipt provenance ledger for pi roam plugins. provenance & storage">
+      <div class="card-head">
+        <div>
+          <span class="cat">Provenance & Storage</span>
+          <h2><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/cas" target="_blank" rel="noopener">CAS</a></h2>
+          <code class="pkg">sounkou-bioinfo.cas · v0.1.0</code>
+        </div>
+        <label class="pick"><input type="checkbox" class="sel" value="sounkou-bioinfo.cas" checked /> Select</label>
+      </div>
+      <p class="desc">Generic content-addressed byte store (sha256), HTTP 206 Range serving, and observed EnvDescriptor / RunReceipt provenance ledger for Pi Roam plugins.</p>
+      <img src="assets/cas.png" alt="CAS preview" loading="lazy" />
+      <ul class="tags"><li>Immutable sha256 CAS-of-bytes</li><li>Chord receipt & ETag tables</li><li>HTTP 206 Range serving</li><li>Receipt-rooted GC</li></ul>
+      <div class="reqs">Requires: <code>pi.harness</code></div>
+      <div class="cmd-row">
+        <code>pi-roam plugin install ./pi-roam-studio/plugins/cas --yes</code>
+        <button type="button" onclick="copyText('git clone https://github.com/sounkou-bioinfo/pi-roam-studio.git && pi-roam plugin install ./pi-roam-studio/plugins/cas --yes', this)">Copy</button>
+      </div>
+    </article>
+
+    <article class="card" data-plugin="sounkou-bioinfo.quarto" data-text="sounkou-bioinfo.quarto quarto workbench solveit-style polyglot quarto (.qmd) workbench for pi roam: persistent local r, duckdb sql, python, and google colab gpus with inline plots, live environment inspector, per-cell execution backends, and inline comments that steer your agent. notebooks & science">
+      <div class="card-head">
+        <div>
+          <span class="cat">Notebooks & Science</span>
+          <h2><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/quarto" target="_blank" rel="noopener">Quarto Workbench</a></h2>
+          <code class="pkg">sounkou-bioinfo.quarto · v0.1.0</code>
+        </div>
+        <label class="pick"><input type="checkbox" class="sel" value="sounkou-bioinfo.quarto" checked /> Select</label>
+      </div>
+      <p class="desc">SolveIt-style polyglot Quarto (.qmd) Workbench for Pi Roam: persistent Local R, DuckDB SQL, Python, and Google Colab GPUs with inline plots, live Environment inspector, per-cell execution backends, and inline comments that steer your agent.</p>
+      <img src="assets/quarto.png" alt="Quarto Workbench preview" loading="lazy" />
+      <ul class="tags"><li>Local R 4.6 + ragg plots</li><li>Crash-isolated DuckDB + ggsql-wasm</li><li>Colab GPU REST</li><li>QuartoEngines / MediaRenderers</li></ul>
+      <div class="reqs">Requires: <code>pi.harness</code> <code>pi.transcript</code> <code>pi.sessions</code></div>
+      <div class="cmd-row">
+        <code>pi-roam plugin install ./pi-roam-studio/plugins/quarto --yes</code>
+        <button type="button" onclick="copyText('git clone https://github.com/sounkou-bioinfo/pi-roam-studio.git && pi-roam plugin install ./pi-roam-studio/plugins/quarto --yes', this)">Copy</button>
+      </div>
+    </article>
+
+    <article class="card" data-plugin="sounkou-bioinfo.tastefull" data-text="sounkou-bioinfo.tastefull tastefull pick ui sketches, edit copy inline, pin visual comments, and answer taste questions right beside pi roam chat before your agent builds them (inspired by posthog tastelab). visual critique & live apps">
+      <div class="card-head">
+        <div>
+          <span class="cat">Visual Critique & Live Apps</span>
+          <h2><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/tastefull" target="_blank" rel="noopener">Tastefull</a></h2>
+          <code class="pkg">sounkou-bioinfo.tastefull · v0.1.0</code>
+        </div>
+        <label class="pick"><input type="checkbox" class="sel" value="sounkou-bioinfo.tastefull" checked /> Select</label>
+      </div>
+      <p class="desc">Pick UI sketches, edit copy inline, pin visual comments, and answer taste questions right beside Pi Roam Chat before your agent builds them (inspired by PostHog tastelab).</p>
+      <img src="assets/tastefull.png" alt="Tastefull preview" loading="lazy" />
+      <ul class="tags"><li>Sandboxed HTML A/B sketches</li><li>HTTP+WebSocket live port proxy (Shiny/Vite)</li><li>📍 Visual pins steering Chat</li><li>TastefullCardRenderers</li></ul>
+      <div class="reqs">Requires: <code>pi.harness</code> <code>pi.transcript</code> <code>pi.sessions</code></div>
+      <div class="cmd-row">
+        <code>pi-roam plugin install ./pi-roam-studio/plugins/tastefull --yes</code>
+        <button type="button" onclick="copyText('git clone https://github.com/sounkou-bioinfo/pi-roam-studio.git && pi-roam plugin install ./pi-roam-studio/plugins/tastefull --yes', this)">Copy</button>
+      </div>
+    </article>
+
+    <article class="card" data-plugin="sounkou-bioinfo.bio" data-text="sounkou-bioinfo.bio bio bioinformatics substrate for pi roam: crash-isolated duckdb + duckhts scientific tables, session-isolated persistent r with inline ragg plots, and live biomedical evidence (open targets, gwas catalog, europe pmc, mygene). bioinformatics">
+      <div class="card-head">
+        <div>
+          <span class="cat">Bioinformatics</span>
+          <h2><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/bio" target="_blank" rel="noopener">Bio</a></h2>
+          <code class="pkg">sounkou-bioinfo.bio · v1.0.0</code>
+        </div>
+        <label class="pick"><input type="checkbox" class="sel" value="sounkou-bioinfo.bio" checked /> Select</label>
+      </div>
+      <p class="desc">Bioinformatics substrate for Pi Roam: crash-isolated DuckDB + DuckHTS scientific tables, session-isolated persistent R with inline ragg plots, and live biomedical evidence (Open Targets, GWAS Catalog, Europe PMC, MyGene).</p>
+      <img src="assets/bio.png" alt="Bio preview" loading="lazy" />
+      <ul class="tags"><li>DuckHTS read_bcf() SQL</li><li>Schema-driven per-contig VCF inspector</li><li>GeneBe ACMG / Open Targets / GWAS</li><li>Extends Quarto & Tastefull</li></ul>
+      <div class="reqs">Requires: <code>pi.harness</code> <code>pi.transcript</code> <code>pi.sessions</code></div>
+      <div class="cmd-row">
+        <code>pi-roam plugin install ./pi-roam-studio/plugins/bio --yes</code>
+        <button type="button" onclick="copyText('git clone https://github.com/sounkou-bioinfo/pi-roam-studio.git && pi-roam plugin install ./pi-roam-studio/plugins/bio --yes', this)">Copy</button>
+      </div>
+    </article></main>
+  <footer>
+    Catalog data: <a href="https://github.com/sounkou-bioinfo/pi-roam-studio/blob/main/data/plugins.json"><code>data/plugins.json</code></a> · Compatible with <a href="https://github.com/exomoon0/pi-roam-directory">Pi Roam Directory</a> conventions · MIT License.
+  </footer>
+  <script>
+    const ALL = ["sounkou-bioinfo.cas","sounkou-bioinfo.quarto","sounkou-bioinfo.tastefull","sounkou-bioinfo.bio"];
+    function updateCmd() {
+      const picked = Array.from(document.querySelectorAll('.sel:checked')).map(el => el.value);
+      const off = ALL.filter(n => !picked.includes(n));
+      let cmd = 'pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes';
+      if (off.length > 0 && picked.length > 0) {
+        cmd += ' && pi-roam plugin off ' + off.join(' ');
+      }
+      document.getElementById('builtCmd').textContent = picked.length === 0 ? '# Select at least one plugin below' : cmd;
+    }
+    document.querySelectorAll('.sel').forEach(el => el.addEventListener('change', updateCmd));
+    function filterCards() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      document.querySelectorAll('.card').forEach(c => {
+        c.style.display = !q || c.dataset.text.includes(q) ? '' : 'none';
+      });
+    }
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1200);
+      });
+    }
+  </script>
+</body>
+</html>

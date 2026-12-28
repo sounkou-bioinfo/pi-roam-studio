@@ -4,10 +4,16 @@
   "description": "Generic content-addressed byte store (sha256), HTTP 206 Range serving, and observed EnvDescriptor / RunReceipt provenance ledger for Pi Roam plugins.",
   "license": "MIT",
   "type": "module",
-  "keywords": ["pi-roam-plugin", "cas", "provenance", "reproducibility"],
+  "keywords": [
+    "cas",
+    "pi-roam-plugin",
+    "provenance",
+    "reproducibility"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/sounkou-bioinfo/pi-roam-cas.git"
+    "url": "https://github.com/sounkou-bioinfo/pi-roam-studio.git",
+    "directory": "plugins/cas"
   },
   "exports": {
     "./contract": "./contract.ts",

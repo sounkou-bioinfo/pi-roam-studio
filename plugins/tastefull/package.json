@@ -1,12 +1,13 @@
 {
   "name": "pi-roam-tastefull",
   "version": "0.1.0",
-  "description": "Native Pi Roam UI-taste studio inspired by PostHog tastelab: compare live HTML sketches side-by-side, pin visual comments, edit copy inline, and click Build this.",
+  "description": "Pick UI sketches, edit copy inline, pin visual comments, and answer taste questions right beside Pi Roam Chat before your agent builds them (inspired by PostHog tastelab).",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sounkou-bioinfo/pi-roam-tastefull.git"
+    "url": "https://github.com/sounkou-bioinfo/pi-roam-studio.git",
+    "directory": "plugins/tastefull"
   },
   "exports": {
     "./contract": "./contract.ts"
@@ -16,5 +17,8 @@
   },
   "devDependencies": {
     "@earendil-works/pi-roam": "*"
-  }
+  },
+  "keywords": [
+    "pi-roam-plugin"
+  ]
 }
