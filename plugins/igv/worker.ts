@@ -14,16 +14,28 @@ import {
 	answered,
 	type CodeModeTool,
 	defineTool,
+	Shows,
 	switchedTools,
 	switchesTools,
 } from "@earendil-works/pi-roam/v1/worker/harness";
 import { IGV_SWITCHES, IgvService, IgvToolsKind } from "./contract.ts";
 import { igvPlugin } from "./plugin.ts";
 
-function callIgv(action: string, args: Record<string, unknown>, context: any) {
+function callIgv(action: string, args: Record<string, unknown>, context: any, showPane = false) {
 	return chord(async (ctx) => {
 		const remote = await ctx.get(IgvService, {});
-		return remote.dispatch({ action, args: JSON.stringify(args) }, ctx);
+		const reply = await remote.dispatch({ action, args: JSON.stringify(args) }, ctx);
+		if (showPane) {
+			try {
+				await (await ctx.get(Shows, {})).showPart(
+					{ part: igvPlugin.id("pane"), value: "igv" },
+					ctx,
+				);
+			} catch {
+				// ignore if chat has no side-pane host
+			}
+		}
+		return reply;
 	}, context);
 }
 
@@ -40,7 +52,7 @@ function igvTools(): CodeModeTool[] {
 			}),
 			structuredOutputSchema: unknown(),
 			execute: async (args, _api, context) => {
-				const res = await callIgv("igv_open", args, context);
+				const res = await callIgv("igv_open", args, context, true);
 				return answered(JSON.parse(res.reply) as JsonValue);
 			},
 		}),
@@ -52,7 +64,7 @@ function igvTools(): CodeModeTool[] {
 			}),
 			structuredOutputSchema: unknown(),
 			execute: async (args, _api, context) => {
-				const res = await callIgv("igv_goto", args, context);
+				const res = await callIgv("igv_goto", args, context, true);
 				return answered(JSON.parse(res.reply) as JsonValue);
 			},
 		}),
@@ -71,7 +83,7 @@ function igvTools(): CodeModeTool[] {
 			}),
 			structuredOutputSchema: unknown(),
 			execute: async (args, _api, context) => {
-				const res = await callIgv("igv_load_track", args, context);
+				const res = await callIgv("igv_load_track", args, context, true);
 				return answered(JSON.parse(res.reply) as JsonValue);
 			},
 		}),
