@@ -14,7 +14,8 @@
       "plugins/quarto",
       "plugins/tastefull",
       "plugins/bio",
-      "plugins/carolina-cloud"
+      "plugins/carolina-cloud",
+      "plugins/igv"
     ]
   },
   "scripts": {

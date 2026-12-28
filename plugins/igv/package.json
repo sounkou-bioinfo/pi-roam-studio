@@ -1,0 +1,12 @@
+{
+  "name": "@sounkou-bioinfo/pi-roam-igv",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "igv": "^3.1.2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-roam": ">=1.12.0"
+  }
+}

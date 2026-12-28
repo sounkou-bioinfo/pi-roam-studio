@@ -1,0 +1,14 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "sounkou-bioinfo.igv",
+  "version": "0.1.0",
+  "title": "IGV Genome Browser",
+  "description": "Agent-controllable IGV.js genome browser side pane for Pi Roam: load public or CAS-backed BAM/CRAM/VCF/BED/BigWig tracks, jump to loci, and send selected genomic regions straight to Chat.",
+  "icon": "apps",
+  "requires": [
+    "pi.harness",
+    "pi.transcript",
+    "pi.sessions"
+  ],
+  "default": "off"
+}
