@@ -44,7 +44,7 @@ function igvTools(): CodeModeTool[] {
 		defineTool({
 			name: agentTool(IgvToolsKind.name, "igv_open"),
 			description:
-				"Initialize or reset the IGV.js genome browser side pane. Pass genome (e.g. 'hg19', 'hg38', 'mm39'), locus (e.g. 'chr17:7,577,000-7,579,500' or 'TP53'), or preset='1000g-tp53' to load real public 1000 Genomes HG00096 exome BAM + chr17 VCF tracks at TP53.",
+				"Open or reset the IGV.js genome browser side pane beside Chat. Pass genome ('hg19', 'hg38', etc.), locus, or preset='1000g-tp53' / '1000g-brca1' for live 1000 Genomes HG00096 Exome BAM pileups.",
 			parameters: obj({
 				genome: opt(str()),
 				locus: opt(str()),
@@ -58,10 +58,8 @@ function igvTools(): CodeModeTool[] {
 		}),
 		defineTool({
 			name: agentTool(IgvToolsKind.name, "igv_goto"),
-			description: "Navigate or zoom the live IGV.js browser to a gene symbol or genomic coordinate locus (e.g. 'TP53', 'chr17:7,577,019-7,577,155').",
-			parameters: obj({
-				locus: str(),
-			}),
+			description: "Navigate or zoom the live IGV.js browser to a gene symbol or genomic coordinate locus (e.g. 'chr17:7,578,100-7,578,600').",
+			parameters: obj({ locus: str() }),
 			structuredOutputSchema: unknown(),
 			execute: async (args, _api, context) => {
 				const res = await callIgv("igv_goto", args, context, true);
@@ -99,7 +97,7 @@ function igvTools(): CodeModeTool[] {
 		}),
 		defineTool({
 			name: agentTool(IgvToolsKind.name, "igv_clear_tracks"),
-			description: "Remove all custom tracks from the IGV.js browser (keeps reference sequence & gene track).",
+			description: "Remove all custom tracks from the IGV.js browser.",
 			parameters: obj({}),
 			structuredOutputSchema: unknown(),
 			execute: async (_args, _api, context) => {
@@ -117,14 +115,57 @@ function igvTools(): CodeModeTool[] {
 				return answered(JSON.parse(res.reply) as JsonValue);
 			},
 		}),
+		defineTool({
+			name: agentTool(IgvToolsKind.name, "igv_snapshot"),
+			description:
+				"Capture a crisp PNG screenshot of the live IGV.js pileup (coverage, reads, mismatch base colors, variants, exons) so you can visually inspect it and answer visual-only questions (zygosity, strand bias, soft-clipping, pair orientation). Also renders inline in Chat.",
+			parameters: obj({}),
+			structuredOutputSchema: obj({
+				path: str(),
+				genome: str(),
+				locus: str(),
+			}),
+			execute: async (_args, _api, context) => {
+				const res = await chord(async (ctx) => {
+					try {
+						await (await ctx.get(Shows, {})).showPart(
+							{ part: igvPlugin.id("pane"), value: "igv" },
+							ctx,
+						);
+					} catch {
+						// ignore
+					}
+					const remote = await ctx.get(IgvService, {});
+					return remote.captureSnapshot({}, ctx);
+				}, context);
+				return {
+					output: [
+						{
+							type: "text",
+							text: `Captured IGV.js pileup snapshot at ${res.genome} ${res.locus} (${res.path}). Visually inspect the attached PNG image to answer the user's question.`,
+						},
+						{
+							type: "image",
+							mimeType: "image/png",
+							data: res.dataBase64,
+						},
+					],
+					structuredOutput: {
+						path: res.path,
+						genome: res.genome,
+						locus: res.locus,
+					},
+				};
+			},
+		}),
 	];
 }
 
 export default defineFacet((host, self) => {
 	switchesTools(self, IgvToolsKind, {
-		description: "Agent-controllable IGV.js genome browser side pane for public or CAS-backed BAM/VCF/BED/BigWig tracks.",
+		description: "Agent-controllable IGV.js genome browser side pane with multimodal visual pileup snapshots.",
 		instructions:
-			"Use `igv_open` (try preset='1000g-tp53' or preset='1000g-brca1' for instant public 1000 Genomes BAM + VCF demos), `igv_load_track` to add BAM/VCF/BigWig URLs, `igv_goto` to jump/zoom to a gene or coordinate locus, and `igv_state` to inspect what the user is viewing.",
+			"Use `igv_open` (preset='1000g-tp53' or '1000g-brca1') and `igv_goto` to navigate IGV.js beside Chat. Whenever the user asks you to visually inspect reads, coverage, mismatch colors, zygosity, strand bias, or soft-clipping, call `igv_snapshot` to capture and SEE the actual rendered pileup PNG.",
 		names: IGV_SWITCHES,
 		seed: "IGV Genome Browser",
 	});
