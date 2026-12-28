@@ -133,7 +133,7 @@ const html = `<!doctype html>
         <strong>Install Command Builder</strong>
         <button type="button" onclick="copyText(document.getElementById('builtCmd').textContent, this)">Copy Command</button>
       </div>
-      <code id="builtCmd" class="cmd">pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes</code>
+      <code id="builtCmd" class="cmd">pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes && pi-roam plugin on ${catalog.map((p) => p.name).join(" ")}</code>
     </div>
     <div class="toolbar">
       <input id="q" type="search" placeholder="Filter plugins by name, category, or capability…" oninput="filterCards()" />
@@ -143,18 +143,16 @@ const html = `<!doctype html>
   </header>
   <main id="grid">${cardsHtml}</main>
   <footer>
-    Catalog data: <a href="${REPO_URL}/blob/main/data/plugins.json"><code>data/plugins.json</code></a> · Compatible with <a href="https://github.com/exomoon0/pi-roam-directory">Pi Roam Directory</a> conventions · MIT License.
+    Every plugin ships with <code>"default": "off"</code> (opt-in catalogue). Data: <a href="${REPO_URL}/blob/main/data/plugins.json"><code>data/plugins.json</code></a> · Compatible with <a href="https://github.com/exomoon0/pi-roam-directory">Pi Roam Directory</a> · MIT License.
   </footer>
   <script>
-    const ALL = ${JSON.stringify(catalog.map((p) => p.name))};
     function updateCmd() {
       const picked = Array.from(document.querySelectorAll('.sel:checked')).map(el => el.value);
-      const off = ALL.filter(n => !picked.includes(n));
       let cmd = 'pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes';
-      if (off.length > 0 && picked.length > 0) {
-        cmd += ' && pi-roam plugin off ' + off.join(' ');
+      if (picked.length > 0) {
+        cmd += ' && pi-roam plugin on ' + picked.join(' ');
       }
-      document.getElementById('builtCmd').textContent = picked.length === 0 ? '# Select at least one plugin below' : cmd;
+      document.getElementById('builtCmd').textContent = cmd;
     }
     document.querySelectorAll('.sel').forEach(el => el.addEventListener('change', updateCmd));
     function filterCards() {

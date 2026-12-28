@@ -5,5 +5,8 @@
   "title": "CAS",
   "description": "Generic content-addressed byte store (sha256), HTTP 206 Range serving, and observed EnvDescriptor / RunReceipt provenance ledger for Pi Roam plugins.",
   "icon": "apps",
-  "requires": ["pi.harness"]
+  "requires": [
+    "pi.harness"
+  ],
+  "default": "off"
 }

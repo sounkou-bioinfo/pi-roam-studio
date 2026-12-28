@@ -5,5 +5,10 @@
   "title": "Tastefull",
   "description": "Pick UI sketches, edit copy inline, pin visual comments, and answer taste questions right beside Pi Roam Chat before your agent builds them (inspired by PostHog tastelab).",
   "icon": "apps",
-  "requires": ["pi.harness", "pi.transcript", "pi.sessions"]
+  "requires": [
+    "pi.harness",
+    "pi.transcript",
+    "pi.sessions"
+  ],
+  "default": "off"
 }

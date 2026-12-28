@@ -53,22 +53,29 @@ flowchart LR
 
 ## Install in any Pi Roam
 
+Every plugin ships with `"default": "off"`, so installing this
+repository populates **Settings → Plugins → Yours** as an opt-in
+catalogue where you switch on only the plugins you want — live, without
+restarting Pi Roam.
+
 Browse the interactive catalog & command builder at
 **[sounkou-bioinfo.github.io/pi-roam-studio](https://sounkou-bioinfo.github.io/pi-roam-studio/)**
 (generated from [`data/plugins.json`](data/plugins.json)).
 
-Install the full suite (and toggle individual plugins with
-`pi-roam plugin off|on`):
-
 ``` bash
 pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes
+pi-roam plugin on sounkou-bioinfo.cas sounkou-bioinfo.quarto sounkou-bioinfo.tastefull sounkou-bioinfo.bio
 ```
 
-Or install a single plugin from a clone:
+Or declaratively in `pi.json`:
 
-``` bash
-git clone https://github.com/sounkou-bioinfo/pi-roam-studio.git
-pi-roam plugin install ./pi-roam-studio/plugins/quarto --yes
+``` json
+{
+  "plugins": {
+    "sources": ["git:github.com/sounkou-bioinfo/pi-roam-studio"],
+    "on": ["sounkou-bioinfo.cas", "sounkou-bioinfo.quarto"]
+  }
+}
 ```
 
 ## Development & Design Decisions
