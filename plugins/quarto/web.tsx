@@ -121,12 +121,6 @@ export default defineFacet((host, self) => {
 		compose: (table: readonly TableItem<QuartoCellActionContribution>[]) =>
 			table.map(({ value }) => value),
 	});
-	appView(self, {
-		id: WorkbenchApp,
-		title: messages.message("title"),
-		icon: AppsIcon,
-		component: () => <WorkbenchView />,
-	});
 	self.contribute(SessionParts, [
 		sidePart({
 			token: paneToken,
@@ -140,7 +134,6 @@ export default defineFacet((host, self) => {
 			},
 		}),
 	]);
-	homePart(self, { slot: "tile", part: workbenchPlugin.id("app"), component: WorkbenchTile });
 	self.contribute(Translations, messages.translations);
 });
 
