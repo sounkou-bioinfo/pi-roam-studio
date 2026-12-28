@@ -1,0 +1,26 @@
+node_modules/
+dist/
+dist-test/
+apps/*/dist/
+packages/*/dist/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+.env
+.pi/
+/.quarto/
+README.html
+README_files/
+*_cache/
+**/test-results/
+**/playwright-report/
+
+# Large local scientific inputs and indexes are never application source.
+/*.tbi
+/*.csi
+/*.vcf
+/*.vcf.gz
+/*.bcf
+/*.bam
+/*.bai

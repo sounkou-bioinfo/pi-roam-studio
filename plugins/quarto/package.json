@@ -1,0 +1,25 @@
+{
+  "name": "pi-roam-quarto",
+  "version": "0.1.0",
+  "description": "SolveIt-style polyglot Quarto (.qmd) Workbench for Pi Roam — Local R, DuckDB SQL, Python, and remote Colab GPUs.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sounkou-bioinfo/pi-roam-quarto.git"
+  },
+  "exports": {
+    "./contract": "./contract.ts"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "^1.5.2-r.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "ggsql-wasm": "https://github.com/posit-dev/ggsql/releases/download/v0.6.0/ggsql-wasm-0.6.0.tgz"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-roam": "^1.10.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-roam": "*"
+  }
+}

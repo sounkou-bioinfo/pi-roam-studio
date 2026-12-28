@@ -1,0 +1,27 @@
+{
+  "name": "pi-roam-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pi Roam Studio monorepo: reproducible scientific & data-science workbench plugins for Pi Roam (CAS, Quarto, Tastefull, Bio, and planned DuckNNG compute).",
+  "license": "MIT",
+  "workspaces": [
+    "plugins/*"
+  ],
+  "chord": {
+    "plugins": [
+      "plugins/cas",
+      "plugins/quarto",
+      "plugins/tastefull",
+      "plugins/bio"
+    ]
+  },
+  "scripts": {
+    "test": "node --test plugins/cas/test.mjs",
+    "check": "for p in plugins/*; do pi-roam plugin check \"$p\"; done"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sounkou-bioinfo/pi-roam-studio.git"
+  }
+}

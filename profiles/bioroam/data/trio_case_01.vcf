@@ -1,0 +1,26 @@
+##fileformat=VCFv4.2
+##reference=GRCh38
+##contig=<ID=chr1,length=248956422>
+##contig=<ID=chr2,length=242193529>
+##contig=<ID=chr7,length=159345973>
+##contig=<ID=chr17,length=83257441>
+##contig=<ID=chr19,length=58617616>
+##INFO=<ID=GENE,Number=1,Type=String,Description="Gene symbol">
+##INFO=<ID=IMPACT,Number=1,Type=String,Description="Variant impact">
+##INFO=<ID=CSQ,Number=1,Type=String,Description="Consequence">
+##INFO=<ID=AF,Number=A,Type=Float,Description="gnomAD allele frequency">
+##INFO=<ID=ACMG,Number=1,Type=String,Description="ACMG classification">
+##INFO=<ID=CLINSIG,Number=1,Type=String,Description="ClinVar clinical significance">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype quality">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	PROBAND	MOTHER	FATHER
+chr2	166007200	rs121917953	G	A	99.6	PASS	GENE=SCN1A;IMPACT=HIGH;CSQ=stop_gained;AF=0.00001;ACMG=Pathogenic;CLINSIG=Pathogenic	GT:DP:GQ	0/1:64:99	0/0:58:99	0/0:61:99
+chr7	117559590	rs113993960	ATCT	A	98.2	PASS	GENE=CFTR;IMPACT=HIGH;CSQ=inframe_deletion;AF=0.01120;ACMG=Pathogenic;CLINSIG=Pathogenic	GT:DP:GQ	0/1:52:99	0/1:49:99	0/0:54:99
+chr7	117587778	rs75527207	G	A	96.4	PASS	GENE=CFTR;IMPACT=MODERATE;CSQ=missense_variant;AF=0.00042;ACMG=Pathogenic;CLINSIG=Pathogenic	GT:DP:GQ	0/1:48:96	0/0:51:99	0/1:46:95
+chr17	7674220	rs28934578	C	T	99.8	PASS	GENE=TP53;IMPACT=HIGH;CSQ=missense_variant;AF=0.00004;ACMG=Pathogenic;CLINSIG=Pathogenic	GT:DP:GQ	0/1:71:99	0/0:63:99	0/0:67:99
+chr17	43091983	rs80357906	C	T	99.1	PASS	GENE=BRCA1;IMPACT=HIGH;CSQ=stop_gained;AF=0.00012;ACMG=Pathogenic;CLINSIG=Pathogenic	GT:DP:GQ	0/1:55:99	0/1:50:99	0/0:59:99
+chr17	43093454	rs80357410	G	A	93.5	PASS	GENE=BRCA1;IMPACT=MODERATE;CSQ=missense_variant;AF=0.00085;ACMG=Likely_pathogenic;CLINSIG=Likely_pathogenic	GT:DP:GQ	0/1:45:92	0/1:42:90	0/0:49:95
+chr1	55039974	rs67608943	G	T	97.4	PASS	GENE=PCSK9;IMPACT=HIGH;CSQ=stop_gained;AF=0.00031;ACMG=Benign;CLINSIG=Protective	GT:DP:GQ	0/1:60:99	0/0:57:99	0/1:62:99
+chr1	55051215	rs505151	A	G	89.2	PASS	GENE=PCSK9;IMPACT=LOW;CSQ=synonymous_variant;AF=0.04100;ACMG=Benign;CLINSIG=Benign	GT:DP:GQ	0/1:44:88	0/1:40:86	0/0:45:90
+chr19	44908684	rs429358	T	C	99.0	PASS	GENE=APOE;IMPACT=MODERATE;CSQ=missense_variant;AF=0.14000;ACMG=Benign;CLINSIG=Risk_factor	GT:DP:GQ	1/1:58:99	0/1:52:99	0/1:56:99

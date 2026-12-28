@@ -1,0 +1,9 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "sounkou-bioinfo.bio",
+  "version": "1.0.0",
+  "title": "Bio",
+  "description": "Bioinformatics substrate for Pi Roam: crash-isolated DuckDB + DuckHTS scientific tables, session-isolated persistent R with inline ragg plots, and live biomedical evidence (Open Targets, GWAS Catalog, Europe PMC, MyGene).",
+  "icon": "apps",
+  "requires": ["pi.harness", "pi.transcript", "pi.sessions"]
+}

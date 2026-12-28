@@ -1,0 +1,90 @@
+---
+format: gfm
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Pi Roam Studio
+
+**`pi-roam-studio`** — a multi-plugin [Pi Roam](https://pi.dev) monorepo uniting reproducible scientific computing, polyglot Quarto notebooks, content-addressed provenance, live Shiny/web previews, and bioinformatics extensions under one roof.
+
+> This `README.md` is a **literate document** rendered directly from [`README.qmd`](README.qmd) via Quarto (`make readme`).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  CAS["plugins/cas\nsha256 CAS · Chord Receipts · HTTP 206 Range"]
+  Quarto["plugins/quarto\n.qmd Workbench · R · DuckDB · ggsql · Colab"]
+  Taste["plugins/tastefull\nLive Shiny/Port Proxy · 📍 Pins · A/B"]
+  Bio["plugins/bio\nDuckHTS · Schema VCF · GeneBe / Open Targets"]
+  Chord["Pi Roam + Chord\nMultiplayer UI · Auth · Memory · Connections"]
+
+  CAS <--> Bio
+  CAS <--> Quarto
+  Bio -->|"QuartoEngines + QuartoMediaRenderers"| Quarto
+  Bio -->|"TastefullCardRenderers"| Taste
+  Quarto <--> Chord
+  Taste <--> Chord
+  Bio <--> Chord
+```
+
+## Plugins in this Monorepo (`chord.plugins`)
+
+| Plugin | Path | Role |
+| --- | --- | --- |
+| **`sounkou-bioinfo.cas`** | [`plugins/cas`](plugins/cas) | Headless `sha256` CAS byte store, Chord `receipts` + scoped `(scope, url)` `remote-cache`, receipt-rooted GC, and HTTP 206 Range serving |
+| **`sounkou-bioinfo.workbench`** | [`plugins/quarto`](plugins/quarto) | SolveIt-style polyglot `.qmd` Workbench (Local R, crash-isolated DuckDB, `ggsql-wasm`, Colab GPU, diffs, `quarto render`, and `QuartoEngines` / `QuartoMediaRenderers` / `QuartoCellActions`) |
+| **`sounkou-bioinfo.tastefull`** | [`plugins/tastefull`](plugins/tastefull) | Sandboxed HTML sketches, authenticated HTTP+WebSocket live port proxy (R Shiny / Vite / Quarto autoreload), `📍` visual pins, and `TastefullCardRenderers` / `TastefullFeedbackHooks` |
+| **`sounkou-bioinfo.bio`** | [`plugins/bio`](plugins/bio) | Bioinformatics domain layer (DuckHTS `read_bcf()`, schema-driven per-contig VCF/BCF inspector, GeneBe ACMG / Open Targets / GWAS / Europe PMC / MyGene, extending Quarto & Tastefull) |
+
+## Live Verification Summary
+
+```{r}
+cas_test <- system2("node", c("--test", "plugins/cas/test.mjs"), stdout = TRUE, stderr = TRUE)
+pass_line <- grep("ℹ pass", cas_test, value = TRUE)
+fail_line <- grep("ℹ fail", cas_test, value = TRUE)
+plugins <- c("plugins/cas", "plugins/quarto", "plugins/tastefull", "plugins/bio")
+check_rows <- lapply(plugins, function(p) {
+  pj <- jsonlite::fromJSON(file.path(p, "plugin.json"))
+  data.frame(
+    Plugin = pj$name,
+    Version = pj$version,
+    Path = p,
+    Description = substr(pj$description, 1, 78),
+    stringsAsFactors = FALSE
+  )
+})
+knitr::kable(do.call(rbind, check_rows))
+```
+
+## Previews
+
+| Polyglot Quarto `.qmd` Workbench + `ggsql` + R | Live R Shiny + `📍` Visual Pin Steering in Tastefull | Schema-Driven Per-Contig VCF + Verified CAS |
+| --- | --- | --- |
+| ![CAS literate benchmark](plugins/cas/docs/cas-literate-demo-1.png) | ![Live Shiny in Tastefull](plugins/tastefull/docs/tastefull-live-shiny.png) | ![Schema-driven VCF + CAS](plugins/bio/docs/bio-vcf-visualizer.png) |
+
+## Install in any Pi Roam
+
+```bash
+pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes
+```
+
+Every plugin in `chord.plugins` can be toggled independently in **Settings → Plugins** (or `pi-roam plugin on|off <name>`).
+
+## Development & Design Decisions
+
+```bash
+make test    # Run CAS & provenance unit tests
+make check   # Validate all plugins with pi-roam plugin check
+make readme  # Re-render README.md from README.qmd via Quarto
+make shiny   # Run profiles/bioroam/cases/trio-shiny/app.R on :3838
+```
+
+See [`DESIGN-DECISIONS.md`](DESIGN-DECISIONS.md) (and [`plugins/cas/DESIGN-DECISIONS.md`](plugins/cas/DESIGN-DECISIONS.md)) for the full design and taste decision logs.
+
+## License
+
+MIT

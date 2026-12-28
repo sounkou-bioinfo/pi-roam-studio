@@ -1,0 +1,70 @@
+---
+title: "Trio Variant Explorer — Clinical Trio Case 01"
+format:
+  html:
+    theme: darkly
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## 1. Load & Segregate Clinical Trio VCF
+
+Open this `.qmd` directly in **`pi-roam-quarto`** (`Workbench`) with **`pi-roam-bio`** installed to run SQL cells on the **`Bio DuckHTS (science.duckdb)`** engine and render the interactive **VCF Variant Locus Visualizer** inline.
+
+```{r}
+library(ggplot2)
+
+parse_vcf <- function(path) {
+  lines <- readLines(path, warn = FALSE)
+  body <- lines[!startsWith(lines, "##")]
+  hdr <- strsplit(sub("^#", "", body[1]), "\t")[[1]]
+  rows <- do.call(rbind, strsplit(body[-1], "\t"))
+  df <- as.data.frame(rows, stringsAsFactors = FALSE)
+  names(df) <- hdr
+  get_info <- function(info, key) {
+    m <- regmatches(info, regexpr(paste0("(?<=^|;)", key, "=[^;]+"), info, perl = TRUE))
+    ifelse(length(m) == 0, NA_character_, sub(paste0("^", key, "="), "", m))
+  }
+  gt_of <- function(col) sub(":.*", "", col)
+  data.frame(
+    chrom = df$CHROM,
+    pos = as.numeric(df$POS),
+    ref = df$REF,
+    alt = df$ALT,
+    qual = as.numeric(df$QUAL),
+    gene = vapply(df$INFO, get_info, character(1), key = "GENE"),
+    impact = vapply(df$INFO, get_info, character(1), key = "IMPACT"),
+    consequence = vapply(df$INFO, get_info, character(1), key = "CSQ"),
+    af = as.numeric(vapply(df$INFO, get_info, character(1), key = "AF")),
+    acmg = vapply(df$INFO, get_info, character(1), key = "ACMG"),
+    proband_gt = gt_of(df$PROBAND),
+    mother_gt = gt_of(df$MOTHER),
+    father_gt = gt_of(df$FATHER),
+    stringsAsFactors = FALSE
+  )
+}
+
+trio <- parse_vcf("../data/trio_case_01.vcf")
+trio$inheritance <- ifelse(
+  trio$proband_gt != "0/0" & trio$mother_gt == "0/0" & trio$father_gt == "0/0", "DE_NOVO",
+  ifelse(trio$proband_gt == "1/1" & trio$mother_gt == "0/1" & trio$father_gt == "0/1", "AR_HOM",
+  ifelse(trio$mother_gt != "0/0" & trio$father_gt == "0/0", "MAT_INH", "PAT_INH"))
+)
+knitr::kable(trio[, c("chrom", "pos", "gene", "impact", "acmg", "inheritance", "proband_gt", "mother_gt", "father_gt", "af")])
+```
+
+## 2. Prioritization Plot (Rarity vs Quality)
+
+```{r}
+#| fig-width: 7.5
+#| fig-height: 4.0
+ggplot(trio, aes(x = -log10(af), y = qual, color = impact, shape = inheritance, label = gene)) +
+  geom_point(size = 4, alpha = 0.9) +
+  geom_text(vjust = -1.1, size = 3.5, show.legend = FALSE) +
+  scale_color_manual(values = c(HIGH = "#ef4444", MODERATE = "#f59e0b", LOW = "#38bdf8")) +
+  labs(title = "Clinical Trio Prioritization (GRCh38)", x = "-log10(gnomAD AF)", y = "QUAL") +
+  theme_minimal(base_size = 12)
+```

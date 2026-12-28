@@ -1,0 +1,695 @@
+.root {
+	height: 100%;
+	min-height: 100%;
+	width: 100%;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	color: inherit;
+	overflow: hidden;
+}
+
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+	padding: 8px 14px;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	background: color-mix(in srgb, currentColor 2%, transparent);
+	flex-shrink: 0;
+}
+
+.barLeft,
+.barRight,
+.drawerRow {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.nbSelect {
+	padding: 4px 8px;
+	border-radius: 6px;
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	background: transparent;
+	color: inherit;
+	font-size: 0.84rem;
+	font-weight: 600;
+}
+
+.pillBtn,
+.pillBtnActive,
+.addBtnR,
+.dangerBtn {
+	padding: 4px 9px;
+	border-radius: 6px;
+	border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	background: transparent;
+	color: inherit;
+	font-size: 0.8rem;
+	font-weight: 500;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	text-decoration: none;
+}
+
+.pillBtn:hover {
+	background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.pillBtnActive {
+	background: color-mix(in srgb, currentColor 12%, transparent);
+	border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.addBtnR {
+	background: #2563eb;
+	border-color: #2563eb;
+	color: #fff;
+}
+
+.dangerBtn {
+	border-color: rgba(220, 38, 38, 0.4);
+	color: #dc2626;
+}
+
+.pillBtn:disabled,
+.addBtnR:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.dotGreen,
+.dotAmber {
+	width: 7px;
+	height: 7px;
+	border-radius: 999px;
+}
+
+.dotGreen {
+	background: #10b981;
+}
+
+.dotAmber {
+	background: #f59e0b;
+}
+
+.toastInfo,
+.toastError {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 14px;
+	font-size: 0.82rem;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+	flex-shrink: 0;
+}
+
+.toastInfo {
+	background: rgba(37, 99, 235, 0.1);
+}
+
+.toastError {
+	background: rgba(220, 38, 38, 0.12);
+	color: #dc2626;
+}
+
+.drawer {
+	padding: 10px 14px;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	background: color-mix(in srgb, currentColor 3%, transparent);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.drawerHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+	font-size: 0.84rem;
+}
+
+.input,
+.inputSmall {
+	padding: 5px 8px;
+	border-radius: 6px;
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	background: transparent;
+	color: inherit;
+	font-size: 0.84rem;
+}
+
+.input {
+	flex: 1;
+	min-width: 180px;
+}
+
+.inputSmall {
+	width: 110px;
+}
+
+.check {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 0.82rem;
+	cursor: pointer;
+}
+
+.envTable {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 200px;
+	overflow-y: auto;
+}
+
+.envRow {
+	display: grid;
+	grid-template-columns: minmax(90px, auto) minmax(100px, auto) minmax(0, 1fr);
+	gap: 10px;
+	align-items: baseline;
+	padding: 4px 6px;
+	border-radius: 5px;
+	font-size: 0.8rem;
+}
+
+.envRow:hover {
+	background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.envName {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-weight: 600;
+}
+
+.envType {
+	opacity: 0.65;
+}
+
+.envPreview {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	opacity: 0.78;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.colabAuth,
+.colabBody {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.sessionRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+	font-size: 0.84rem;
+	padding: 6px 8px;
+	border-radius: 6px;
+	border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.stream,
+.streamCompact {
+	flex: 1;
+	overflow-y: auto;
+	padding: 18px 20px 64px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-sizing: border-box;
+}
+
+.stream {
+	max-width: 900px;
+	width: 100%;
+	margin: 0 auto;
+}
+
+.streamCompact {
+	padding: 12px 12px 48px;
+	width: 100%;
+}
+
+.empty {
+	padding: 36px 16px;
+	text-align: center;
+	opacity: 0.8;
+}
+
+.muted {
+	margin: 0;
+	font-size: 0.84rem;
+	opacity: 0.68;
+}
+
+/* SolveIt-style clean cells with left accent rail */
+.cellR,
+.cellPy,
+.cellSql,
+.cellGgsql,
+.cellMd {
+	border-left: 3px solid transparent;
+	border-radius: 0 8px 8px 0;
+	background: color-mix(in srgb, currentColor 2.5%, transparent);
+	transition: background 120ms ease;
+}
+
+.cellR {
+	border-left-color: #2563eb;
+}
+
+.cellPy {
+	border-left-color: #d97706;
+}
+
+.cellSql {
+	border-left-color: #0d9488;
+}
+
+.cellGgsql {
+	border-left-color: #a855f7;
+}
+
+.cellMd {
+	border-left-color: color-mix(in srgb, currentColor 18%, transparent);
+	background: transparent;
+}
+
+.cellR:hover,
+.cellPy:hover,
+.cellSql:hover,
+.cellGgsql:hover,
+.cellMd:hover {
+	background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.cellGutter {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px 3px;
+	font-size: 0.76rem;
+}
+
+.cellNum {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	opacity: 0.5;
+}
+
+.cellKind {
+	font-weight: 700;
+	opacity: 0.75;
+	text-transform: uppercase;
+}
+
+.backendPick {
+	padding: 1px 5px;
+	border-radius: 4px;
+	border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	background: transparent;
+	color: inherit;
+	font-size: 0.74rem;
+	opacity: 0.8;
+}
+
+.dirtyDot {
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: #f59e0b;
+}
+
+.cellTools {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	opacity: 0.45;
+	transition: opacity 120ms ease;
+}
+
+.cellR:hover .cellTools,
+.cellPy:hover .cellTools,
+.cellMd:hover .cellTools,
+.cellR:focus-within .cellTools,
+.cellPy:focus-within .cellTools,
+.cellMd:focus-within .cellTools {
+	opacity: 1;
+}
+
+.runBtn,
+.ghostBtn,
+.ghostDanger {
+	padding: 2px 7px;
+	border-radius: 5px;
+	border: none;
+	background: transparent;
+	color: inherit;
+	font-size: 0.78rem;
+	cursor: pointer;
+}
+
+.runBtn {
+	background: #2563eb;
+	color: #fff;
+	font-weight: 600;
+}
+
+.ghostBtn:hover {
+	background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.ghostDanger:hover {
+	background: rgba(220, 38, 38, 0.14);
+	color: #dc2626;
+}
+
+.ghostBtn:disabled,
+.runBtn:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+.editorWrap {
+	display: grid;
+	grid-template-columns: 32px minmax(0, 1fr);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.86rem;
+	line-height: 1.55;
+}
+
+.lineNums {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 6px 10px 0;
+	text-align: right;
+	font-size: 0.76rem;
+	line-height: 1.55;
+	opacity: 0.38;
+	user-select: none;
+	border-right: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.editorStack {
+	position: relative;
+	min-width: 0;
+}
+
+.highlightLayer,
+.codeInputLayer {
+	margin: 0;
+	padding: 6px 12px 10px;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	tab-size: 2;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.highlightLayer {
+	pointer-events: none;
+	min-height: 100%;
+	overflow: hidden;
+}
+
+.codeInputLayer {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	border: none;
+	outline: none;
+	resize: none;
+	background: transparent;
+	color: transparent;
+	caret-color: currentColor;
+	overflow: hidden;
+}
+
+.placeholder {
+	opacity: 0.42;
+}
+
+.tokComment {
+	color: #6b7280;
+	font-style: italic;
+}
+
+.tokString {
+	color: #059669;
+}
+
+.tokNumber {
+	color: #d97706;
+}
+
+.tokKeyword {
+	color: #7c3aed;
+	font-weight: 600;
+}
+
+.tokFn {
+	color: #2563eb;
+}
+
+.tokOp {
+	color: #db2777;
+}
+
+.mdEditor {
+	width: 100%;
+	box-sizing: border-box;
+	border: none;
+	outline: none;
+	resize: none;
+	padding: 6px 12px 10px;
+	background: transparent;
+	color: inherit;
+	font-size: 0.88rem;
+	line-height: 1.5;
+}
+
+.commentBanner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 2px 10px 4px;
+	padding: 6px 10px;
+	border-radius: 6px;
+	background: rgba(245, 158, 11, 0.14);
+	border: 1px solid rgba(245, 158, 11, 0.35);
+	font-size: 0.82rem;
+}
+
+.commentComposer {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 2px 10px 6px;
+}
+
+.mdPreview {
+	padding: 4px 12px 10px;
+	font-size: 0.92rem;
+	line-height: 1.55;
+	cursor: text;
+}
+
+.output {
+	border-top: 1px dashed color-mix(in srgb, currentColor 12%, transparent);
+	padding: 8px 12px 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.stdout,
+.stderr {
+	margin: 0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.82rem;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.stderr {
+	color: #dc2626;
+}
+
+.plots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.plotImg {
+	max-width: 100%;
+	height: auto;
+	border-radius: 6px;
+	border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	background: #fff;
+}
+
+.staleBadge {
+	padding: 0 5px;
+	border-radius: 999px;
+	font-size: 0.68rem;
+	font-weight: 600;
+	color: #f59e0b;
+	background: color-mix(in srgb, #f59e0b 14%, transparent);
+}
+
+.diffBox {
+	margin: 4px 10px 6px;
+	border-radius: 6px;
+	border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	overflow: hidden;
+	font-size: 0.78rem;
+}
+
+.diffHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 3px 8px;
+	background: color-mix(in srgb, currentColor 5%, transparent);
+	opacity: 0.8;
+}
+
+.diffPre {
+	margin: 0;
+	padding: 6px 8px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.78rem;
+	line-height: 1.45;
+	overflow-x: auto;
+}
+
+.diffAdd {
+	background: color-mix(in srgb, #22c55e 16%, transparent);
+	color: #4ade80;
+}
+
+.diffDel {
+	background: color-mix(in srgb, #ef4444 16%, transparent);
+	color: #f87171;
+}
+
+.diffCtx {
+	opacity: 0.6;
+}
+
+.diffLine {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 0 4px;
+	cursor: pointer;
+	border-radius: 3px;
+}
+
+.diffLine:hover {
+	outline: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.diffLineHint {
+	opacity: 0;
+	font-size: 0.72rem;
+	flex-shrink: 0;
+}
+
+.diffLine:hover .diffLineHint {
+	opacity: 0.85;
+}
+
+.diffCommentRow {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+	background: color-mix(in srgb, #2563eb 10%, transparent);
+	border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+	border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.plotBlock {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.plotAnnotWrap {
+	position: relative;
+	display: inline-block;
+	cursor: crosshair;
+	width: fit-content;
+	max-width: 100%;
+}
+
+.plotPin,
+.plotPinActive {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: #fff;
+	border: 2px solid #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+	pointer-events: auto;
+}
+
+.plotPin {
+	background: #ef4444;
+}
+
+.plotPinActive {
+	background: #2563eb;
+}
+
+.pinList {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	font-size: 0.76rem;
+}
+
+.pinChip {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, #ef4444 14%, transparent);
+	border: 1px solid color-mix(in srgb, #ef4444 30%, transparent);
+}
+
+.outputBar {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 2px;
+}

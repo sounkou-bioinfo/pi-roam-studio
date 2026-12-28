@@ -1,0 +1,99 @@
+---
+format: gfm
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# CAS
+
+**`pi-roam-cas`** — generic content-addressed byte store (`sha256`), authenticated HTTP 206 Range serving, and observed `EnvDescriptor` / `RunReceipt` provenance ledger for [Pi Roam](https://pi.dev).
+
+> This `README.md` is a **literate document** rendered directly from [`README.qmd`](README.qmd) via Quarto (`make readme`). Every digest, verification result, and benchmark figure below is computed live against `store.ts` and `reproducibility.ts` at render time.
+
+## Architecture: Zero Overlap with `pi-durable` and `chord`
+
+```mermaid
+flowchart LR
+  Plugins["Data & Science Plugins\npi-roam-quarto · pi-roam-bio · roam-studio"]
+  Contract["Cas Remote (contract.ts)\nputFile · putBytes · verify · recordReceipt · gc"]
+  Blobs["Filesystem CAS-of-Bytes\n~/.pi/cas/sha256/<ab>/<hex>\nstreaming · immutable · HTTP 206 Range"]
+  Chord["Chord Durable Tables\nreceipts · remote-cache (scope, url)\nreactive rev · pi.backup"]
+
+  Plugins -->|"Chord RPC"| Contract
+  Contract -->|"immutable bytes"| Blobs
+  Contract -->|"metadata & GC roots"| Chord
+  Blobs -->|"GET /x/sounkou-bioinfo.cas/blob/:digest"| Plugins
+```
+
+## Literate Walkthrough: Snapshot, Seal Receipt, Detect Corruption, and GC
+
+The R chunk below runs the actual `CasBlobStore` and `reproducibility.ts` modules from this repository against temporary files of increasing sizes, measures streaming ingest + byte-level `verify()` throughput, proves corruption detection, and verifies order-independent `EnvDescriptor` canonicalization:
+
+```{r}
+#| label: cas-literate-demo
+#| fig-path: docs/
+#| fig-width: 7.4
+#| fig-height: 3.6
+#| dpi: 150
+#| echo: false
+library(jsonlite)
+library(ggplot2)
+
+raw <- system2("node", "bench.mjs", stdout = TRUE)
+res <- fromJSON(paste(raw, collapse = "\n"))
+
+knitr::kable(res$bench)
+
+long <- rbind(
+  data.frame(size_kb = res$bench$size_kb, op = "Streaming putFile (cold)", ms = res$bench$ingest_ms),
+  data.frame(size_kb = res$bench$size_kb, op = "Idempotent putFile (dedup)", ms = res$bench$dedup_ms),
+  data.frame(size_kb = res$bench$size_kb, op = "Byte-level verify()", ms = res$bench$verify_ms)
+)
+
+ggplot(long, aes(x = size_kb, y = ms, color = op)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(size = 2.8) +
+  scale_x_log10(breaks = res$bench$size_kb, labels = paste0(res$bench$size_kb, " KB")) +
+  scale_color_manual(values = c("#3b82f6", "#10b981", "#f59e0b")) +
+  labs(
+    title = "pi-roam-cas: Streaming Ingest, Deduplication & Byte Verification",
+    subtitle = sprintf("Sealed receipt %s… · Corruption check: valid=%s -> tampered=%s",
+                       substr(res$receiptDigest, 1, 20), res$beforeCorrupt, res$afterCorrupt),
+    x = "Artifact Size (log10 scale)",
+    y = "Latency (ms)",
+    color = "Operation"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    plot.background = element_rect(fill = "#0f1117", color = NA),
+    panel.background = element_rect(fill = "#141821", color = NA),
+    panel.grid.major = element_line(color = "#262b36"),
+    panel.grid.minor = element_blank(),
+    text = element_text(color = "#e5e7eb"),
+    axis.text = element_text(color = "#cbd5e1"),
+    legend.position = "bottom"
+  )
+```
+
+## Install in any Pi Roam
+
+```bash
+pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-cas --yes
+```
+
+## Agent Tools & Design Decisions
+
+| Tool | Purpose |
+| --- | --- |
+| `cas_put_file` | Stream a local file into `~/.pi/cas/sha256/<ab>/<hex>` and return its `sha256:` content address |
+| `cas_verify` | Re-hash and verify byte-level integrity of a CAS digest or a sealed `RunReceipt` (`runId`) |
+| `cas_receipts` | List sealed `RunReceipt`s stored in Chord's provenance ledger |
+| `cas_gc` | Report or reclaim unreferenced CAS blobs not rooted by any retained receipt (defaults to `dryRun: true`) |
+
+See [`DESIGN-DECISIONS.md`](DESIGN-DECISIONS.md) for the complete 9-entry design and taste decision log (alternatives, trade-offs, reversibility, and assumptions).
+
+## License
+
+MIT

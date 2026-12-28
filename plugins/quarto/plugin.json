@@ -1,0 +1,9 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "sounkou-bioinfo.quarto",
+  "version": "0.1.0",
+  "title": "Quarto Workbench",
+  "description": "SolveIt-style polyglot Quarto (.qmd) Workbench for Pi Roam: persistent Local R, DuckDB SQL, Python, and Google Colab GPUs with inline plots, live Environment inspector, per-cell execution backends, and inline comments that steer your agent.",
+  "icon": "apps",
+  "requires": ["pi.harness", "pi.transcript", "pi.sessions"]
+}
