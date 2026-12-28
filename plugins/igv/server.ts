@@ -188,7 +188,7 @@ function renderIgvHostHtml(initialState: IgvBrowserState, igvScript: string, tok
 const switches = igvPlugin.thingValue(
 	IgvToolsKind,
 	"switches",
-	switchesValue(IGV_SWITCHES),
+	{ ...switchesValue(IGV_SWITCHES), version: 2 },
 );
 
 export default defineFacet((host) => {
