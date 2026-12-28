@@ -180,7 +180,7 @@ export default defineFacet((host) => {
 						return {
 							kind: "bytes",
 							body: cachedJs,
-							contentType: "application/javascript; charset=utf-8",
+							mime: "application/javascript; charset=utf-8",
 							headers: { "cache-control": "public, max-age=86400" },
 						};
 					},
