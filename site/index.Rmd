@@ -58,7 +58,7 @@ output:
 }
 ```
 
-<img src="assets/hex-sticker.svg" alt="pi-roam-studio hex sticker" class="hex-hero" />
+<img src="assets/logo.png" alt="pi-roam-studio hex sticker" class="hex-hero" />
 
 **`pi-roam-studio`** is a multi-plugin [Pi Roam](https://pi.dev) monorepo uniting reproducible scientific computing, content-addressed provenance (**CAS**), polyglot **Quarto** notebooks, live **R Shiny / Vite** previews, and **bioinformatics** extensions under one `chord.plugins` manifest.[^optin]
 

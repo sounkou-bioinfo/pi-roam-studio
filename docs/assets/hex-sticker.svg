@@ -1,63 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 278" width="240" height="278" role="img" aria-label="pi-roam-studio hex sticker">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 600" width="515" height="600">
   <defs>
-    <linearGradient id="hexBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="55%" stop-color="#131c31"/>
-      <stop offset="100%" stop-color="#1e1b4b"/>
-    </linearGradient>
-    <linearGradient id="hexBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="nodeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#34d399"/>
-    </linearGradient>
+    <!-- Pointy-top classic R hex sticker geometry -->
+    <polygon id="hex-outer" points="257.5,6 508,150.5 508,449.5 257.5,594 7,449.5 7,150.5" />
+    <polygon id="hex-gold"  points="257.5,21 495,158 495,442 257.5,579 20,442 20,158" />
+    <polygon id="hex-inner" points="257.5,33 484.5,164 484.5,436 257.5,567 30.5,436 30.5,164" />
+    <clipPath id="clip-paper">
+      <use href="#hex-inner" />
+    </clipPath>
+
+    <!-- Fine millimeter drafting graph paper with subtle + crosshairs (matching piknit) -->
+    <pattern id="minor-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#dedcd4" stroke-width="0.7" />
+    </pattern>
+    <pattern id="major-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="url(#minor-grid)" />
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#d0cdc3" stroke-width="0.95" />
+      <path d="M 0 -4 L 0 4 M -4 0 L 4 0" stroke="#bab6aa" stroke-width="1.1" />
+    </pattern>
   </defs>
 
-  <!-- Outer Hex -->
-  <polygon points="120,6 232,71 232,207 120,272 8,207 8,71"
-           fill="url(#hexBg)" stroke="url(#hexBorder)" stroke-width="8" stroke-linejoin="round"/>
-  <!-- Inner Hairline Hex -->
-  <polygon points="120,18 221,77 221,201 120,260 19,201 19,77"
-           fill="none" stroke="#334155" stroke-width="1.2" opacity="0.7"/>
+  <!-- 1. Triple-nested hexagonal border (navy -> gold -> cream -> coral hairline) -->
+  <use href="#hex-outer" fill="#1e2a38" />
+  <use href="#hex-gold"  fill="#efc050" />
+  <polygon points="257.5,27 490,161.5 490,438.5 257.5,573 25,438.5 25,161.5" fill="#f3f2ee" />
 
-  <!-- Subtle Quadrant / Quarto Crosshair -->
-  <g stroke="#334155" stroke-width="1" opacity="0.55">
-    <line x1="120" y1="36" x2="120" y2="188"/>
-    <line x1="44" y1="112" x2="196" y2="112"/>
+  <!-- 2. Drafting-paper interior with subtle grid & crosshairs -->
+  <g clip-path="url(#clip-paper)">
+    <rect x="0" y="0" width="515" height="600" fill="#f3f2ee" />
+    <rect x="0" y="0" width="515" height="600" fill="url(#major-grid)" />
   </g>
-  <circle cx="120" cy="112" r="56" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.45"/>
+  <use href="#hex-inner" fill="none" stroke="#eb8073" stroke-width="2.2" />
 
-  <!-- Connected Chord / CAS / Quarto / Bio Nodes -->
-  <g stroke="#60a5fa" stroke-width="1.8" opacity="0.65">
-    <line x1="78" y1="86" x2="120" y2="112"/>
-    <line x1="162" y1="86" x2="120" y2="112"/>
-    <line x1="78" y1="138" x2="120" y2="112"/>
-    <line x1="162" y1="138" x2="120" y2="112"/>
+  <!-- 3. Center Emblem: Pi Roam color-block mark + minimalist drafting/studio ink line-art -->
+  <g id="emblem" transform="translate(0, -14)">
+    <!-- Back loop of continuous scientific curve (behind blocks, evoking live plot / helix) -->
+    <path d="M 126 286 C 118 242, 168 232, 214 252 C 260 272, 304 202, 368 228 C 402 242, 398 292, 344 300"
+          fill="none" stroke="#1e2a38" stroke-width="3.2" stroke-linecap="round" />
+
+    <!-- Back diagonal stylus (top-right to bottom-left, passes behind the blocks) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <line x1="364" y1="158" x2="187" y2="335" stroke="#1e2a38" stroke-width="7.2" />
+      <line x1="364" y1="158" x2="187" y2="335" stroke="#f3f2ee" stroke-width="2.6" />
+      <ellipse cx="368" cy="154" rx="9" ry="5.5" transform="rotate(45 368 154)" fill="#f3f2ee" stroke="#1e2a38" stroke-width="2.8" />
+    </g>
+
+    <!-- Pi Roam Iconic Color-Block Monogram -->
+    <!-- Top-right Coral L-block -->
+    <path d="M 173 182 H 301 V 267 H 258 V 225 H 173 Z" fill="#eb8073" />
+    <!-- Left Steel-Blue P-block -->
+    <path d="M 173 225 H 216 V 267 H 258 V 310 H 216 V 353 H 173 Z" fill="#3d90b8" />
+    <!-- Lower-right Gold i-block -->
+    <rect x="301" y="267" width="44" height="86" fill="#efc050" />
+
+    <!-- Back stylus emerging cleanly from lower-left pinhole in the blue block -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="187" cy="335" r="3.8" fill="#f3f2ee" stroke="#1e2a38" stroke-width="2.2" />
+      <line x1="185" y1="337" x2="147" y2="375" stroke="#1e2a38" stroke-width="6.4" />
+      <line x1="185" y1="337" x2="149" y2="373" stroke="#f3f2ee" stroke-width="2.2" />
+    </g>
+
+    <!-- Front diagonal stylus (top-left to bottom-right, one seamless continuous line) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <line x1="151" y1="158" x2="368" y2="375" stroke="#1e2a38" stroke-width="7.2" />
+      <line x1="151" y1="158" x2="366" y2="373" stroke="#f3f2ee" stroke-width="2.6" />
+      <ellipse cx="147" cy="154" rx="9" ry="5.5" transform="rotate(-45 147 154)" fill="#f3f2ee" stroke="#1e2a38" stroke-width="2.8" />
+      <circle cx="328" cy="335" r="3.8" fill="#f3f2ee" stroke="#1e2a38" stroke-width="2.2" />
+    </g>
+
+    <!-- Front ink curve + crisp Quarto-inspired 4-quadrant compass node -->
+    <path d="M 126 286 C 142 320, 198 312, 224 274 C 242 248, 252 332, 286 322"
+          fill="none" stroke="#1e2a38" stroke-width="3.2" stroke-linecap="round" />
+    <!-- Minimal Quarto quadrant dot accent at upper-right curve peak -->
+    <g transform="translate(362, 226)">
+      <circle r="11" fill="#f3f2ee" stroke="#1e2a38" stroke-width="2.5" />
+      <line x1="-11" y1="0" x2="11" y2="0" stroke="#1e2a38" stroke-width="2.0" />
+      <line x1="0" y1="-11" x2="0" y2="11" stroke="#1e2a38" stroke-width="2.0" />
+    </g>
+    <!-- Small data-point circle on the left curve -->
+    <circle cx="129" cy="285" r="4.5" fill="#f3f2ee" stroke="#1e2a38" stroke-width="2.5" />
   </g>
-  <circle cx="78" cy="86" r="6" fill="#38bdf8"/>
-  <circle cx="162" cy="86" r="6" fill="#f59e0b"/>
-  <circle cx="78" cy="138" r="6" fill="#34d399"/>
-  <circle cx="162" cy="138" r="6" fill="#f43f5e"/>
 
-  <!-- Central Pi Roam Pixel Mark -->
-  <g transform="translate(96, 88)">
-    <rect x="0" y="0" width="14" height="14" rx="2" fill="#f87171"/>
-    <rect x="17" y="0" width="14" height="14" rx="2" fill="#fb923c"/>
-    <rect x="34" y="0" width="14" height="14" rx="2" fill="#fbbf24"/>
-    <rect x="0" y="17" width="14" height="14" rx="2" fill="#38bdf8"/>
-    <rect x="34" y="17" width="14" height="14" rx="2" fill="#34d399"/>
-    <rect x="0" y="34" width="14" height="14" rx="2" fill="#60a5fa"/>
-    <rect x="34" y="34" width="14" height="14" rx="2" fill="#818cf8"/>
-  </g>
-
-  <!-- Typography -->
-  <text x="120" y="203" text-anchor="middle" fill="#f8fafc"
-        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="18" font-weight="700" letter-spacing="0.4">pi-roam-studio</text>
-  <text x="120" y="220" text-anchor="middle" fill="#94a3b8"
-        font-family="system-ui, -apple-system, sans-serif"
-        font-size="8.8" letter-spacing="1.4">CAS · QUARTO · TASTEFULL · BIO</text>
+  <!-- 4. Editorial italic serif wordmark (EB Garamond, matching piknit's typographic feel) -->
+  <text x="257.5" y="446" text-anchor="middle"
+        font-family="'EB Garamond', 'Bitstream Charter', Georgia, serif"
+        font-style="italic" font-size="88" letter-spacing="-1">
+    <tspan fill="#3d90b8">pi</tspan><tspan fill="#1e2a38">-roam</tspan>
+  </text>
+  <text x="257.5" y="486" text-anchor="middle"
+        font-family="'EB Garamond', 'Bitstream Charter', Georgia, serif"
+        font-weight="600" font-size="23" letter-spacing="10" fill="#1e2a38">STUDIO</text>
 </svg>

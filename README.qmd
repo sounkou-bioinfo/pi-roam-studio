@@ -6,7 +6,7 @@ execute:
   message: false
 ---
 
-# Pi Roam Studio <img src="docs/assets/hex-sticker.svg" align="right" width="128" alt="pi-roam-studio hex sticker" />
+# Pi Roam Studio <img src="docs/assets/logo.png" align="right" width="136" alt="pi-roam-studio hex sticker" />
 
 **`pi-roam-studio`** — a multi-plugin [Pi Roam](https://pi.dev) monorepo uniting reproducible scientific computing, polyglot Quarto notebooks, content-addressed provenance, live Shiny/web previews, and bioinformatics extensions under one roof.
 
