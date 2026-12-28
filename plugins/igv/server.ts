@@ -197,6 +197,7 @@ export default defineFacet((host) => {
 						}
 						const headers: Record<string, string> = {
 							"content-security-policy": IGV_VIEW_CSP,
+							"x-frame-options": "SAMEORIGIN",
 							"cache-control": "no-store",
 						};
 						if (qTok === IGV_TOKEN && !hasCookie) {
