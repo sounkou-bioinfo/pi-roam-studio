@@ -188,20 +188,23 @@ export default defineFacet((host) => {
 				[`GET /x/${igvPlugin.name}/view`]: {
 					public: true,
 					handler: async (req) => {
-						const url = new URL(req.url, "http://localhost");
-						const qTok = url.searchParams.get("_t") ?? "";
+						const qTok = req.query.get("_t") ?? "";
 						const cookieHdr = req.headers.get("cookie") ?? "";
 						const hasCookie = cookieHdr.includes(`${IGV_COOKIE}=${IGV_TOKEN}`);
 						if (qTok !== IGV_TOKEN && !hasCookie) {
 							return { kind: "error", status: 401, message: "Unauthorized" };
 						}
+						const csp =
+							req.framer === undefined
+								? IGV_VIEW_CSP
+								: `${IGV_VIEW_CSP} ${req.framer}`;
 						const headers: Record<string, string> = {
-							"content-security-policy": IGV_VIEW_CSP,
-							"x-frame-options": "SAMEORIGIN",
-							"cache-control": "no-store",
+							"Content-Security-Policy": csp,
+							"X-Frame-Options": "SAMEORIGIN",
+							"Cache-Control": "no-store",
 						};
 						if (qTok === IGV_TOKEN && !hasCookie) {
-							headers["set-cookie"] = `${IGV_COOKIE}=${IGV_TOKEN}; Path=/x/${igvPlugin.name}/; HttpOnly; SameSite=Strict`;
+							headers["Set-Cookie"] = `${IGV_COOKIE}=${IGV_TOKEN}; Path=/x/${igvPlugin.name}/; HttpOnly; SameSite=Strict`;
 						}
 						return {
 							kind: "html",
