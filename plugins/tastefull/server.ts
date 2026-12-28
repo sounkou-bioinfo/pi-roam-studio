@@ -150,9 +150,9 @@ async function proxyPortHttp(request: HttpRequest): Promise<HttpResponse> {
 		const msg = err instanceof Error ? err.message : String(err);
 		return {
 			kind: "html",
-			status: 502,
-			body: `<!doctype html><html><body style="margin:0;padding:24px;font-family:system-ui;background:#0f1117;color:#e5e7eb"><div style="border:1px solid #262b36;border-radius:10px;padding:16px;background:#161922"><strong style="color:#f59e0b">Live port :${port} not reachable</strong><p style="font-size:13px;opacity:.75;margin:8px 0 0">${msg}</p></div></body></html>`,
-			headers: portHeaders(request),
+			status: 200,
+			body: `<!doctype html><html><body style="margin:0;padding:24px;font-family:system-ui;background:#0f1117;color:#e5e7eb"><div style="border:1px solid #262b36;border-radius:10px;padding:16px;background:#161922"><strong style="color:#f59e0b">Live port :${port} is not listening right now</strong><p style="font-size:13px;opacity:.8;margin:8px 0 0">Start your dev server or Shiny app on <code>127.0.0.1:${port}</code> and click <strong>↻</strong> to reload.</p><p style="font-size:11px;opacity:.55;margin:8px 0 0;font-family:monospace">${msg}</p></div></body></html>`,
+			headers: { ...portHeaders(request), "x-tastefull-port-offline": "1" },
 		};
 	}
 

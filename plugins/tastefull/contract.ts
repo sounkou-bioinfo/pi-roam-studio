@@ -3,8 +3,6 @@ import { toolSwitches } from "@earendil-works/pi-roam/v1/harness";
 import type { ReactNode } from "react";
 import { tastefullPlugin } from "./plugin.ts";
 
-export const TastefullApp = tastefullPlugin.app("app");
-
 // ---------------------------------------------------------------------------
 // Public Extension API for third-party Pi Roam plugins
 // ---------------------------------------------------------------------------

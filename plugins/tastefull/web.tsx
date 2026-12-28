@@ -1,11 +1,10 @@
-import { defineFacet, PI_WORKSPACE, type SessionId, type TableItem, Translations, uuidv7 } from "@earendil-works/pi-roam/v1";
+import { defineFacet, type SessionId, type TableItem, Translations, uuidv7 } from "@earendil-works/pi-roam/v1";
 import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
 import { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
-import { AppsIcon, appView, ErrorLine, homePath, plugin, useAction, useHeld, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { type HomeTileProps, homePart, type PixelGlyph } from "@earendil-works/pi-roam/v1/web/home";
+import { AppsIcon, ErrorLine, plugin, useAction, useHeld } from "@earendil-works/pi-roam/v1/web";
 import { SessionParts, type SidePartProps, sidePart } from "@earendil-works/pi-roam/v1/web/transcript";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { Tastefull, TastefullApp, TastefullCardRenderers, type TastefullCardRendererContribution } from "./contract.ts";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Tastefull, TastefullCardRenderers, type TastefullCardRendererContribution } from "./contract.ts";
 import { tastefullPlugin } from "./plugin.ts";
 import styles from "./tastefull.module.css";
 
@@ -69,31 +68,6 @@ interface TasteBatch {
 
 const paneToken = plugin(tastefullPlugin.name).sidePart<string | undefined>("pane");
 
-const TASTEFULL_GLYPH: PixelGlyph = {
-	columns: 5,
-	cells: [
-		[1, 0, "coral"],
-		[2, 0, "coral"],
-		[3, 0, "coral"],
-		[0, 1, "yellow"],
-		[4, 1, "yellow"],
-		[0, 2, "cyan"],
-		[2, 2, "blue"],
-		[4, 2, "cyan"],
-		[1, 3, "blue"],
-		[2, 3, "blue"],
-		[3, 3, "blue"],
-	],
-};
-
-function TastefullTile({ onTile }: HomeTileProps) {
-	const here = useWorkspace(PI_WORKSPACE, ["info"]).kind === "ready";
-	useLayoutEffect(() => {
-		onTile(here ? { title: "Tastefull", glyph: TASTEFULL_GLYPH, path: homePath([], TastefullApp) } : null);
-	}, [onTile, here]);
-	return null;
-}
-
 function TastefullSidePane({ value, session, conversation }: SidePartProps<string | undefined>) {
 	return <TastefullView initialBatchId={value} session={session} conversation={conversation} />;
 }
@@ -111,12 +85,6 @@ export default defineFacet((host, self) => {
 			return map;
 		},
 	});
-	appView(self, {
-		id: TastefullApp,
-		title: messages.message("title"),
-		icon: AppsIcon,
-		component: () => <TastefullView />,
-	});
 	self.contribute(SessionParts, [
 		sidePart({
 			token: paneToken,
@@ -130,13 +98,30 @@ export default defineFacet((host, self) => {
 			},
 		}),
 	]);
-	homePart(self, { slot: "tile", part: tastefullPlugin.id("app"), component: TastefullTile });
 	self.contribute(Translations, messages.translations);
 });
 
 const NO_PARAMS = {};
 const NO_READ = [] as const;
 const REV_READ = ["rev"] as const;
+
+function buildSketchSrc(
+	batchId: string,
+	itemId: string,
+	opt: SketchOption,
+	version: number,
+	reloadTick: number,
+	portToken: string,
+): string {
+	if (typeof opt.port === "number" && opt.port >= 1024 && opt.port <= 65535) {
+		const cleanPath = (opt.path || "").replace(/^\/+/, "");
+		const sep = cleanPath.includes("?") ? "&" : "?";
+		const params = [`_t=${encodeURIComponent(portToken)}`];
+		if (reloadTick > 0) params.push(`_r=${reloadTick}`);
+		return `/x/${tastefullPlugin.name}/port/${opt.port}/${cleanPath}${sep}${params.join("&")}`;
+	}
+	return `/x/${tastefullPlugin.name}/sketch/${encodeURIComponent(batchId)}/${encodeURIComponent(itemId)}/${encodeURIComponent(opt.id)}?v=${version}`;
+}
 
 function SketchFrame({
 	batchId,
@@ -153,12 +138,8 @@ function SketchFrame({
 	reloadTick: number;
 	portToken: string;
 }) {
+	const src = buildSketchSrc(batchId, itemId, opt, version, reloadTick, portToken);
 	if (typeof opt.port === "number" && opt.port >= 1024 && opt.port <= 65535) {
-		const cleanPath = (opt.path || "").replace(/^\/+/, "");
-		const sep = cleanPath.includes("?") ? "&" : "?";
-		const params = [`_t=${encodeURIComponent(portToken)}`];
-		if (reloadTick > 0) params.push(`_r=${reloadTick}`);
-		const src = `/x/${tastefullPlugin.name}/port/${opt.port}/${cleanPath}${sep}${params.join("&")}`;
 		return (
 			<iframe
 				key={reloadTick}
@@ -169,7 +150,6 @@ function SketchFrame({
 			/>
 		);
 	}
-	const src = `/x/${tastefullPlugin.name}/sketch/${encodeURIComponent(batchId)}/${encodeURIComponent(itemId)}/${encodeURIComponent(opt.id)}?v=${version}`;
 	return <iframe title={opt.label} sandbox="allow-scripts" src={src} className={styles.iframe} />;
 }
 
@@ -530,6 +510,23 @@ function TastefullView({
 																	↻
 																</button>
 															)}
+															<a
+																href={buildSketchSrc(
+																	batch.id,
+																	item.id,
+																	opt,
+																	batch.updatedAt,
+																	reloadTicks[pinKey] ?? 0,
+																	portToken,
+																)}
+																target="_blank"
+																rel="noopener noreferrer"
+																className={styles.btn}
+																style={{ textDecoration: "none" }}
+																title="Open in new browser tab"
+															>
+																↗
+															</a>
 															<button
 																type="button"
 																className={picked ? styles.primaryBtn : styles.btn}
