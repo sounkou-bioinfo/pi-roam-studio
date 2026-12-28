@@ -1,4 +1,4 @@
-# Pi Roam Studio
+# Pi Roam Studio <img src="docs/assets/hex-sticker.svg" align="right" width="128" alt="pi-roam-studio hex sticker" />
 
 **`pi-roam-studio`** — a multi-plugin [Pi Roam](https://pi.dev) monorepo
 uniting reproducible scientific computing, polyglot Quarto notebooks,

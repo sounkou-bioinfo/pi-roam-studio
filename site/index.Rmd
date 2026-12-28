@@ -1,0 +1,189 @@
+---
+title: "Pi Roam Studio"
+subtitle: "Composable scientific computing, CAS provenance, Quarto notebooks, live Shiny/web previews & bioinformatics for Pi Roam"
+author: "sounkou-bioinfo"
+date: "`{r} format(Sys.Date(), '%Y-%m-%d')`"
+output:
+  litedown::html_format:
+    meta:
+      css: ["@default", "@tabsets", "@copy-button", "@heading-anchor", "@sidenotes"]
+      js: ["@tabsets", "@copy-button", "@heading-anchor", "@sidenotes"]
+    options:
+      toc: true
+      number_sections: false
+      js_highlight:
+        package: prism
+---
+
+```{css, echo=FALSE}
+.hex-hero {
+  float: right;
+  width: 158px;
+  margin: -12px 0 12px 22px;
+  filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.25));
+}
+@media (max-width: 640px) {
+  .hex-hero { float: none; display: block; margin: 0 auto 16px; width: 136px; }
+}
+.builder-box {
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #2563eb;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 14px 0 20px;
+  background: #f8fafc;
+}
+.builder-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0 10px;
+  font-size: 0.92em;
+}
+.builder-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.preview-img {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  max-width: 100%;
+  margin: 8px 0 12px;
+}
+.badge-row code {
+  margin-right: 6px;
+}
+```
+
+<img src="assets/hex-sticker.svg" alt="pi-roam-studio hex sticker" class="hex-hero" />
+
+**`pi-roam-studio`** is a multi-plugin [Pi Roam](https://pi.dev) monorepo uniting reproducible scientific computing, content-addressed provenance (**CAS**), polyglot **Quarto** notebooks, live **R Shiny / Vite** previews, and **bioinformatics** extensions under one `chord.plugins` manifest.[^optin]
+
+[^optin]: Every plugin ships with `"default": "off"` (following `rcarmo/pi-roam-plugins` best practice). Installing this repository populates **Settings → Plugins → Yours** as an opt-in catalogue — nothing turns on unexpectedly, and you enable only the capabilities you want live without restarting Pi Roam.
+
+## Opt-In Install Builder
+
+Check the plugins you want enabled, then copy the generated command or declarative `pi.json` snippet:
+
+```{r, echo=FALSE, results='asis'}
+cat <- jsonlite::fromJSON("../data/plugins.json")
+plugins <- cat$plugins
+checks <- paste(
+  sprintf(
+    '<label><input type="checkbox" class="prs-sel" value="%s" checked /> %s</label>',
+    plugins$name, plugins$name
+  ),
+  collapse = "\n"
+)
+all_names <- paste(plugins$name, collapse = " ")
+cat(sprintf('
+<div class="builder-box">
+  <strong>Select plugins to enable:</strong>
+  <div class="builder-checks">%s</div>
+</div>
+', checks))
+```
+
+::: {.tabset}
+### CLI (`pi-roam`)
+
+```bash
+pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes
+pi-roam plugin on sounkou-bioinfo.cas sounkou-bioinfo.quarto sounkou-bioinfo.tastefull sounkou-bioinfo.bio
+```
+
+### Declarative (`pi.json`)
+
+```json
+{
+  "plugins": {
+    "sources": ["git:github.com/sounkou-bioinfo/pi-roam-studio"],
+    "on": [
+      "sounkou-bioinfo.cas",
+      "sounkou-bioinfo.quarto",
+      "sounkou-bioinfo.tastefull",
+      "sounkou-bioinfo.bio"
+    ]
+  }
+}
+```
+
+### Single Plugin (Local Clone)
+
+```bash
+git clone https://github.com/sounkou-bioinfo/pi-roam-studio.git
+pi-roam plugin install ./pi-roam-studio/plugins/quarto --yes
+```
+:::
+
+```{js, echo=FALSE}
+document.addEventListener('DOMContentLoaded', () => {
+  const boxes = Array.from(document.querySelectorAll('.prs-sel'));
+  function syncSnippets() {
+    const picked = boxes.filter(b => b.checked).map(b => b.value);
+    const cliCode = document.querySelector('pre code.language-bash');
+    if (cliCode) {
+      cliCode.textContent = picked.length
+        ? `pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes\npi-roam plugin on ${picked.join(' ')}`
+        : 'pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes';
+    }
+    const jsonCode = document.querySelector('pre code.language-json');
+    if (jsonCode) {
+      jsonCode.textContent = JSON.stringify({
+        plugins: {
+          sources: ['git:github.com/sounkou-bioinfo/pi-roam-studio'],
+          on: picked
+        }
+      }, null, 2);
+    }
+  }
+  boxes.forEach(b => b.addEventListener('change', syncSnippets));
+});
+```
+
+## Plugin Catalogue
+
+All four plugins share typed contracts and zero-coupling Chord registries (`QuartoEngines`, `QuartoMediaRenderers`, `TastefullCardRenderers`) while remaining independently toggleable.[^cas]
+
+[^cas]: **`pi-roam-cas`** stores immutable `sha256` bytes on disk (`~/.pi/cas/sha256/<ab>/<hex>`) while indexing receipts, GC roots, and scoped `(scope, url)` ETag caches in Chord SQLite tables — zero overlap with `pi-durable` or `chord`.
+
+```{r, echo=FALSE}
+tbl <- data.frame(
+  Plugin = sprintf("`%s`", plugins$name),
+  Category = plugins$category,
+  Version = plugins$version,
+  Default = "`off`",
+  Path = sprintf("[`%s`](%s)", plugins$path, plugins$repoUrl),
+  stringsAsFactors = FALSE
+)
+litedown::mark(knitr::kable(tbl))
+```
+
+::: {.tabset}
+```{r, echo=FALSE, results='asis'}
+for (i in seq_len(nrow(plugins))) {
+  p <- plugins[i, ]
+  hl <- paste(sprintf("- %s", unlist(p$highlights)), collapse = "\n")
+  reqs <- paste(sprintf("`%s`", unlist(p$requires)), collapse = " ")
+  cat(sprintf("\n### %s\n\n", p$title))
+  cat(sprintf("**`%s`** (`v%s`) · *%s* · [Browse source](%s)\n\n", p$name, p$version, p$category, p$repoUrl))
+  cat(sprintf("%s\n\n", p$description))
+  if (!is.na(p$preview) && nzchar(p$preview)) {
+    cat(sprintf('<img src="%s" alt="%s preview" class="preview-img" />\n\n', p$preview, p$title))
+  }
+  cat(sprintf("%s\n\n", hl))
+  cat(sprintf("**Requires:** %s\n\n", reqs))
+  cat(sprintf("```bash\npi-roam plugin on %s\n```\n", p$name))
+}
+```
+:::
+
+## Architecture & Design Decisions
+
+- **Source repository:** [github.com/sounkou-bioinfo/pi-roam-studio](https://github.com/sounkou-bioinfo/pi-roam-studio)
+- **Catalog JSON:** [`data/plugins.json`](https://github.com/sounkou-bioinfo/pi-roam-studio/blob/main/data/plugins.json) (compatible with [Pi Roam Directory](https://github.com/exomoon0/pi-roam-directory))
+- **Literate design logs:** [`DESIGN-DECISIONS.md`](https://github.com/sounkou-bioinfo/pi-roam-studio/blob/main/DESIGN-DECISIONS.md) and [`plugins/cas/DESIGN-DECISIONS.md`](https://github.com/sounkou-bioinfo/pi-roam-studio/blob/main/plugins/cas/DESIGN-DECISIONS.md)
+- **Rendered with:** [`litedown`](https://yihui.org/litedown/) (`litedown::fuse("site/index.Rmd", "docs/index.html")`)

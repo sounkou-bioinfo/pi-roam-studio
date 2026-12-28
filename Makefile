@@ -10,7 +10,7 @@ check:
 	done
 
 pages:
-	node scripts/build-pages.mjs
+	node scripts/build-pages.mjs && Rscript -e 'litedown::fuse("site/index.Rmd", "docs/index.html")'
 
 readme:
 	quarto render README.qmd --to gfm && python3 -c "p=open('README.md').read().lstrip('\n'); open('README.md','w').write(p)"
