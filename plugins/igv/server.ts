@@ -20,6 +20,7 @@ export interface IgvTrackSpec {
 	type?: string;
 	color?: string;
 	displayMode?: "COLLAPSED" | "EXPANDED" | "SQUISHED";
+	visibilityWindow?: number;
 }
 
 export interface IgvBrowserState {
@@ -46,6 +47,7 @@ const PRESET_1000G_TRACKS: IgvTrackSpec[] = [
 		indexURL:
 			"https://s3.amazonaws.com/1000genomes/release/20130502/ALL.chr17.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz.tbi",
 		displayMode: "COLLAPSED",
+		visibilityWindow: 50000,
 	},
 ];
 
@@ -88,6 +90,7 @@ function renderIgvHostHtml(initialState: IgvBrowserState, igvScript: string): st
   const statusLocus = document.getElementById("status-locus");
   let current = ${safeJson};
   let browser = null;
+  let queue = Promise.resolve();
 
   async function mount(state) {
     statusText.textContent = "Loading " + state.genome + " @ " + state.locus + " (" + state.tracks.length + " track(s))…";
@@ -112,34 +115,41 @@ function renderIgvHostHtml(initialState: IgvBrowserState, igvScript: string): st
     statusText.textContent = state.genome + " · " + state.tracks.length + " track(s)";
   }
 
-  async function applyState(next) {
+  function enqueue(fn) {
+    queue = queue.then(fn).catch((err) => {
+      statusText.textContent = "IGV error: " + (err && err.message ? err.message : String(err));
+    });
+    return queue;
+  }
+
+  function applyState(next) {
     if (!next) return;
-    const sameGenome = current && current.genome === next.genome;
-    const sameTracks = current && JSON.stringify(current.tracks) === JSON.stringify(next.tracks);
-    current = next;
-    if (!browser || !sameGenome || !sameTracks) {
-      await mount(next);
-    } else if (next.locus) {
-      statusLocus.textContent = next.locus;
-      await browser.search(next.locus);
-    }
+    enqueue(async () => {
+      const sameGenome = current && current.genome === next.genome;
+      const sameTracks = current && JSON.stringify(current.tracks) === JSON.stringify(next.tracks);
+      const sameLocus = current && current.locus === next.locus;
+      if (browser && sameGenome && sameTracks && sameLocus) return;
+      current = next;
+      if (!browser || !sameGenome || !sameTracks) {
+        await mount(next);
+      } else if (next.locus) {
+        statusLocus.textContent = next.locus;
+        await browser.search(next.locus);
+      }
+    });
   }
 
   window.addEventListener("message", (ev) => {
     const msg = ev.data;
     if (msg && msg.type === "igv:sync" && msg.state) {
-      applyState(msg.state).catch((err) => {
-        statusText.textContent = "IGV error: " + (err && err.message ? err.message : String(err));
-      });
+      applyState(msg.state);
     }
   });
 
-  try {
+  enqueue(async () => {
     await mount(current);
     try { window.parent.postMessage({ type: "igv:ready" }, "*"); } catch {}
-  } catch (err) {
-    statusText.textContent = "IGV failed: " + (err && err.message ? err.message : String(err));
-  }
+  });
 })();
 </script>
 </body>
