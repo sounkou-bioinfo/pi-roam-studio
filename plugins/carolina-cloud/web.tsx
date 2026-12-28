@@ -47,6 +47,7 @@ function CarolinaSetupForm(form: SetupProps) {
 	const service = held.kind === "ready" ? held.held : undefined;
 	const action = useAction(service);
 	const [apiKey, setApiKey] = useState("");
+	const [showKey, setShowKey] = useState(false);
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -91,22 +92,31 @@ function CarolinaSetupForm(form: SetupProps) {
 					. It is verified live against <code>/api/whoami/</code> and saved server-side with{" "}
 					<code>0600</code> permissions (never exposed to the LLM).
 				</Text>
-				<input
-					type="password"
-					placeholder="cc_live_... (Bearer API key)"
-					value={apiKey}
-					onChange={(e) => setApiKey(e.target.value)}
-					style={{
-						width: "100%",
-						padding: "8px 10px",
-						borderRadius: 6,
-						border: "1px solid var(--border, #334155)",
-						background: "var(--surface, #0f172a)",
-						color: "inherit",
-						fontFamily: "monospace",
-						fontSize: 13,
-					}}
-				/>
+				<div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+					<input
+						type={showKey ? "text" : "password"}
+						placeholder="cc_live_... (Bearer API key)"
+						value={apiKey}
+						onChange={(e) => setApiKey(e.target.value)}
+						style={{
+							flex: 1,
+							padding: "8px 10px",
+							borderRadius: 6,
+							border: "1px solid color-mix(in srgb, currentColor 28%, transparent)",
+							background: "color-mix(in srgb, currentColor 5%, transparent)",
+							color: "inherit",
+							fontFamily: "monospace",
+							fontSize: 13,
+						}}
+					/>
+					<Button
+						disabled={form.pending || busy}
+						hierarchy="tertiary"
+						onClick={() => setShowKey((v) => !v)}
+					>
+						{showKey ? "Hide" : "Show"}
+					</Button>
+				</div>
 				{error ? <ErrorLine text={error} /> : null}
 				<Stack align="end">
 					<Stack align="center" direction="row" gap="small" wrap="wrap">
@@ -201,8 +211,9 @@ function CarolinaApproveForm(form: ApproveProps) {
 							margin: 0,
 							padding: "8px 10px",
 							borderRadius: 6,
-							background: "rgba(15, 23, 42, 0.7)",
-							border: "1px solid rgba(148, 163, 184, 0.25)",
+							background: "color-mix(in srgb, currentColor 6%, transparent)",
+							border: "1px solid color-mix(in srgb, currentColor 20%, transparent)",
+							color: "inherit",
 							fontSize: 12,
 							overflowX: "auto",
 							maxHeight: 200,
