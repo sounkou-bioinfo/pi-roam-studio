@@ -14,7 +14,6 @@ const messages = igvPlugin.messages({
 const paneToken = plugin(igvPlugin.name).sidePart<string | undefined>("pane");
 const NO_PARAMS = {};
 const NO_READ = [] as const;
-const REV_READ = ["rev"] as const;
 
 interface IgvTrackSpec {
 	name: string;
@@ -31,9 +30,8 @@ interface IgvBrowserState {
 }
 
 function IgvSidePane({ session, conversation }: SidePartProps<string | undefined>) {
-	const hold = useHeld(IgvService, NO_PARAMS, REV_READ);
+	const hold = useHeld(IgvService, NO_PARAMS, NO_READ);
 	const service = hold.kind === "ready" ? hold.held : undefined;
-	const rev = hold.kind === "ready" ? hold.held.data.rev : "";
 	const action = useAction(service);
 
 	const convParams = useMemo(
@@ -45,6 +43,7 @@ function IgvSidePane({ session, conversation }: SidePartProps<string | undefined
 	const chatSubmit = useAction(chatSender);
 
 	const iframeRef = useRef<HTMLIFrameElement | null>(null);
+	const lastRevRef = useRef<string>("");
 	const [igvState, setIgvState] = useState<IgvBrowserState | null>(null);
 	const [locusDraft, setLocusDraft] = useState("");
 	const [iframeReady, setIframeReady] = useState(false);
@@ -52,20 +51,27 @@ function IgvSidePane({ session, conversation }: SidePartProps<string | undefined
 	useEffect(() => {
 		if (!service) return;
 		let cancelled = false;
-		void (async () => {
+		const sync = async () => {
+			if (document.hidden) return;
 			const res = await action.overlap((ctx) => service.plain.getState({}, ctx));
 			if (cancelled || res.kind !== "done") return;
 			const parsed = JSON.parse(res.value.reply) as IgvBrowserState;
-			setIgvState(parsed);
-			setLocusDraft(parsed.locus);
-			if (iframeRef.current?.contentWindow) {
-				iframeRef.current.contentWindow.postMessage({ type: "igv:sync", state: parsed }, "*");
+			if (parsed.rev !== lastRevRef.current) {
+				lastRevRef.current = parsed.rev;
+				setIgvState(parsed);
+				setLocusDraft(parsed.locus);
+				if (iframeRef.current?.contentWindow) {
+					iframeRef.current.contentWindow.postMessage({ type: "igv:sync", state: parsed }, "*");
+				}
 			}
-		})();
+		};
+		void sync();
+		const id = window.setInterval(() => void sync(), 1500);
 		return () => {
 			cancelled = true;
+			window.clearInterval(id);
 		};
-	}, [service, rev]);
+	}, [service]);
 
 	useEffect(() => {
 		if (iframeReady && igvState && iframeRef.current?.contentWindow) {

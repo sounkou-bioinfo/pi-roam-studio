@@ -142,7 +142,7 @@ export const CarolinaSetupRequest = carolinaPlugin.request("setup", {
 	waiting: "Waiting for a person to enter and verify the Carolina Cloud API key",
 });
 
-export const CarolinaApproveRequest = carolinaPlugin.request("approve", {
+export const CarolinaApproveRequest = carolinaPlugin.request("approve-action", {
 	version: 1,
 	input: obj({
 		action: oneOf(...GUARDED_ACTIONS),

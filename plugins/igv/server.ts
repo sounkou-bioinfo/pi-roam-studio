@@ -161,10 +161,8 @@ export default defineFacet((host) => {
 		rev: uuidv7(),
 	};
 
-	const revListeners = new Set<(rev: string) => void>();
 	function bump() {
 		state = { ...state, rev: uuidv7() };
-		for (const fn of revListeners) fn(state.rev);
 	}
 
 	contribute(host, igvPlugin.id("http"), (self) => {
@@ -218,14 +216,8 @@ export default defineFacet((host) => {
 
 	host.serve(
 		IgvService,
-		(_params, _principal, _admitted, objSelf) => {
-			const rev = objSelf.state("rev", state.rev);
-			const listener = (r: string) => rev.set(r);
-			revListeners.add(listener);
-			objSelf.onDispose?.(() => revListeners.delete(listener));
-
+		() => {
 			return {
-				rev,
 				getState: async () => ({ reply: JSON.stringify({ ...state, token: IGV_TOKEN }) }),
 				updateLocus: async ({ locus }) => {
 					const trimmed = locus.trim();

@@ -21,7 +21,7 @@ export const IgvService = igvPlugin.remote("service", {
 	params: {},
 	hostAddress: () => Server(),
 	admission: obj({}),
-	state: { rev: str() },
+	state: {},
 	methods: {
 		getState: method(obj({}), obj({ reply: str() })),
 		dispatch: method(
