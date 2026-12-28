@@ -75,7 +75,7 @@ export const CarolinaCloud = carolinaPlugin.remote("service", {
 	params: {},
 	hostAddress: () => Server(),
 	admission: obj({}),
-	state: { configured: bool() },
+	state: {},
 	methods: {
 		status: method(
 			obj({}),
@@ -113,7 +113,7 @@ export const CarolinaCloud = carolinaPlugin.remote("service", {
 		),
 		executeApproved: method(
 			obj({
-				action: oneOf(GUARDED_ACTIONS),
+				action: oneOf(...GUARDED_ACTIONS),
 				target: opt(str()),
 				payload: str(),
 			}),
@@ -145,8 +145,8 @@ export const CarolinaSetupRequest = carolinaPlugin.request("setup", {
 export const CarolinaApproveRequest = carolinaPlugin.request("approve", {
 	version: 1,
 	input: obj({
-		action: oneOf(GUARDED_ACTIONS),
-		severity: oneOf(["destructive", "billable", "mutation"] as const),
+		action: oneOf(...GUARDED_ACTIONS),
+		severity: oneOf("destructive", "billable", "mutation"),
 		summary: str(),
 		target: opt(str()),
 		payload: str(),

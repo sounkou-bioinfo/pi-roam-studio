@@ -103,7 +103,7 @@ function carolinaTools(): CodeModeTool[] {
 				"Inspect a Nextflow pipeline run: view='summary' | 'console' | 'tasks' | 'debug-log' | 'resource-report'.",
 			parameters: obj({
 				id: str(),
-				view: opt(oneOf(["summary", "console", "tasks", "debug-log", "resource-report"] as const)),
+				view: opt(oneOf("summary", "console", "tasks", "debug-log", "resource-report")),
 			}),
 			structuredOutputSchema: unknown(),
 			execute: async (args, _api, context) => {
@@ -165,7 +165,7 @@ function carolinaTools(): CodeModeTool[] {
 			description:
 				"Request human approval via an interactive Pi Roam confirmation card before executing any destructive, billable, or mutating Carolina Cloud API operation (create/stop/restart/delete/clone/restore VM, launch/cancel/share pipeline, create/delete bucket, fetch bucket keys, create/archive project).",
 			parameters: obj({
-				action: oneOf(GUARDED_ACTIONS),
+				action: oneOf(...GUARDED_ACTIONS),
 				summary: str(),
 				target: opt(str()),
 				payload: opt(str()),

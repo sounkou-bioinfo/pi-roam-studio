@@ -31,14 +31,10 @@ export default defineFacet((host, self) => {
 
 	host.serve(
 		CarolinaCloud,
-		(_params, objSelf) => {
-			const configured = objSelf.state("configured", loadConfig().apiKey !== null);
-
+		(_params, _principal, _admitted, _objSelf) => {
 			return {
-				configured,
 				status: async () => {
 					const cfg = loadConfig();
-					configured.set(cfg.apiKey !== null);
 					if (!cfg.apiKey) {
 						return { configured: false, source: cfg.source, baseUrl: cfg.baseUrl };
 					}
@@ -70,7 +66,6 @@ export default defineFacet((host, self) => {
 						};
 					}
 					saveConfig(trimmed, baseUrl);
-					configured.set(true);
 					const d = (verify.data ?? {}) as Record<string, unknown>;
 					return {
 						ok: true,
@@ -85,7 +80,6 @@ export default defineFacet((host, self) => {
 				},
 				clearApiKey: async () => {
 					clearConfig();
-					configured.set(loadConfig().apiKey !== null);
 					return { ok: true };
 				},
 				readCall: async ({ action, args }) => {

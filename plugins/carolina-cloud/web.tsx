@@ -5,6 +5,7 @@ import {
 	KeyIcon,
 	type RequestFormProps,
 	requestForm,
+	useAction,
 	useHeld,
 } from "@earendil-works/pi-roam/v1/web";
 import { useState } from "react";
@@ -13,6 +14,9 @@ import {
 	CarolinaCloud,
 	CarolinaSetupRequest,
 } from "./contract.ts";
+
+const NO_PARAMS = {};
+const NO_READ: readonly never[] = [];
 
 type SetupProps = RequestFormProps<
 	Static<typeof CarolinaSetupRequest.input>,
@@ -39,8 +43,9 @@ function ApproveDescription({ input }: Pick<ApproveProps, "input">) {
 }
 
 function CarolinaSetupForm(form: SetupProps) {
-	const held = useHeld(CarolinaCloud, {});
-	const service = held.kind === "ready" ? held.held : null;
+	const held = useHeld(CarolinaCloud, NO_PARAMS, NO_READ);
+	const service = held.kind === "ready" ? held.held : undefined;
+	const action = useAction(service);
 	const [apiKey, setApiKey] = useState("");
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -52,7 +57,15 @@ function CarolinaSetupForm(form: SetupProps) {
 		setBusy(true);
 		setError(null);
 		try {
-			const res = await service.saveApiKey({ apiKey: apiKey.trim() });
+			const call = await action.overlap((ctx) =>
+				service.plain.saveApiKey({ apiKey: apiKey.trim() }, ctx),
+			);
+			if (call.kind !== "done") {
+				setError("Request cancelled or failed.");
+				setBusy(false);
+				return;
+			}
+			const res = call.value;
 			if (!res.ok) {
 				setError(res.error ?? "Failed to verify Carolina Cloud API key.");
 				setBusy(false);
@@ -115,8 +128,9 @@ function CarolinaSetupForm(form: SetupProps) {
 }
 
 function CarolinaApproveForm(form: ApproveProps) {
-	const held = useHeld(CarolinaCloud, {});
-	const service = held.kind === "ready" ? held.held : null;
+	const held = useHeld(CarolinaCloud, NO_PARAMS, NO_READ);
+	const service = held.kind === "ready" ? held.held : undefined;
+	const actionRunner = useAction(service);
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -142,7 +156,15 @@ function CarolinaApproveForm(form: ApproveProps) {
 		setBusy(true);
 		setError(null);
 		try {
-			const res = await service.executeApproved({ action, target, payload });
+			const call = await actionRunner.overlap((ctx) =>
+				service.plain.executeApproved({ action, target, payload }, ctx),
+			);
+			if (call.kind !== "done") {
+				setError("Request cancelled or failed.");
+				setBusy(false);
+				return;
+			}
+			const res = call.value;
 			await form.answer({ approved: true, ok: res.ok, reply: res.reply });
 		} catch (err) {
 			setError(err instanceof Error ? err.message : String(err));
