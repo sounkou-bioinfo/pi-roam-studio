@@ -92,7 +92,7 @@ cat(sprintf('
 
 ```bash
 pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes
-pi-roam plugin on sounkou-bioinfo.cas sounkou-bioinfo.quarto sounkou-bioinfo.tastefull sounkou-bioinfo.bio
+pi-roam plugin on sounkou-bioinfo.cas sounkou-bioinfo.quarto sounkou-bioinfo.tastefull sounkou-bioinfo.bio sounkou-bioinfo.carolina-cloud
 ```
 
 ### Declarative (`pi.json`)
@@ -105,7 +105,8 @@ pi-roam plugin on sounkou-bioinfo.cas sounkou-bioinfo.quarto sounkou-bioinfo.tas
       "sounkou-bioinfo.cas",
       "sounkou-bioinfo.quarto",
       "sounkou-bioinfo.tastefull",
-      "sounkou-bioinfo.bio"
+      "sounkou-bioinfo.bio",
+      "sounkou-bioinfo.carolina-cloud"
     ]
   }
 }
@@ -146,11 +147,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ## Plugin Catalogue
 
-All four plugins share typed contracts and zero-coupling Chord registries (`QuartoEngines`, `QuartoMediaRenderers`, `TastefullCardRenderers`) while remaining independently toggleable.[^cas]
+All five plugins share typed contracts and zero-coupling Chord registries (`QuartoEngines`, `QuartoMediaRenderers`, `TastefullCardRenderers`) while remaining independently toggleable.[^cas]
 
 [^cas]: **`pi-roam-cas`** stores immutable `sha256` bytes on disk (`~/.pi/cas/sha256/<ab>/<hex>`) while indexing receipts, GC roots, and scoped `(scope, url)` ETag caches in Chord SQLite tables — zero overlap with `pi-durable` or `chord`.
 
-```{r, echo=FALSE}
+```{r, echo=FALSE, results='asis'}
 tbl <- data.frame(
   Plugin = sprintf("`%s`", plugins$name),
   Category = plugins$category,
@@ -159,7 +160,7 @@ tbl <- data.frame(
   Path = sprintf("[`%s`](%s)", plugins$path, plugins$repoUrl),
   stringsAsFactors = FALSE
 )
-litedown::mark(knitr::kable(tbl))
+cat(knitr::kable(tbl, format = "pipe"), sep = "\n")
 ```
 
 ::: {.tabset}

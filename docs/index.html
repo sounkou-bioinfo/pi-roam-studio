@@ -36,6 +36,7 @@
 <li><a href="#sec:quarto-workbench">Quarto Workbench</a></li>
 <li><a href="#sec:tastefull">Tastefull</a></li>
 <li><a href="#sec:bio">Bio</a></li>
+<li><a href="#sec:carolina-cloud">Carolina Cloud</a></li>
 </ul>
 </li>
 <li><a href="#sec:architecture-amp-design-decisions">Architecture &amp; Design Decisions</a></li>
@@ -92,12 +93,13 @@
   <div class="builder-checks"><label><input type="checkbox" class="prs-sel" value="sounkou-bioinfo.cas" checked /> sounkou-bioinfo.cas</label>
 <label><input type="checkbox" class="prs-sel" value="sounkou-bioinfo.quarto" checked /> sounkou-bioinfo.quarto</label>
 <label><input type="checkbox" class="prs-sel" value="sounkou-bioinfo.tastefull" checked /> sounkou-bioinfo.tastefull</label>
-<label><input type="checkbox" class="prs-sel" value="sounkou-bioinfo.bio" checked /> sounkou-bioinfo.bio</label></div>
+<label><input type="checkbox" class="prs-sel" value="sounkou-bioinfo.bio" checked /> sounkou-bioinfo.bio</label>
+<label><input type="checkbox" class="prs-sel" value="sounkou-bioinfo.carolina-cloud" checked /> sounkou-bioinfo.carolina-cloud</label></div>
 </div>
 <div class="tabset">
 <h3 id="sec:cli-pi-roam">CLI (<code>pi-roam</code>)</h3>
 <pre><code class="language-bash">pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes
-pi-roam plugin on sounkou-bioinfo.cas sounkou-bioinfo.quarto sounkou-bioinfo.tastefull sounkou-bioinfo.bio
+pi-roam plugin on sounkou-bioinfo.cas sounkou-bioinfo.quarto sounkou-bioinfo.tastefull sounkou-bioinfo.bio sounkou-bioinfo.carolina-cloud
 </code></pre>
 <h3 id="sec:declarative-pi-json">Declarative (<code>pi.json</code>)</h3>
 <pre><code class="language-json">{
@@ -107,7 +109,8 @@ pi-roam plugin on sounkou-bioinfo.cas sounkou-bioinfo.quarto sounkou-bioinfo.tas
       &quot;sounkou-bioinfo.cas&quot;,
       &quot;sounkou-bioinfo.quarto&quot;,
       &quot;sounkou-bioinfo.tastefull&quot;,
-      &quot;sounkou-bioinfo.bio&quot;
+      &quot;sounkou-bioinfo.bio&quot;,
+      &quot;sounkou-bioinfo.carolina-cloud&quot;
     ]
   }
 }
@@ -140,49 +143,55 @@ pi-roam plugin install ./pi-roam-studio/plugins/quarto --yes
   boxes.forEach(b => b.addEventListener('change', syncSnippets));
 });</script>
 <h2 id="sec:plugin-catalogue">Plugin Catalogue</h2>
-<p>All four plugins share typed contracts and zero-coupling Chord registries (<code>QuartoEngines</code>, <code>QuartoMediaRenderers</code>, <code>TastefullCardRenderers</code>) while remaining independently toggleable.<sup class="footnote-ref"><a href="#fn-cas" id="fnref-cas" data-footnote-ref>2</a></sup></p>
-<pre><code class="language-html plain">&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align=&quot;left&quot;&gt;Plugin&lt;/th&gt;
-&lt;th align=&quot;left&quot;&gt;Category&lt;/th&gt;
-&lt;th align=&quot;left&quot;&gt;Version&lt;/th&gt;
-&lt;th align=&quot;left&quot;&gt;Default&lt;/th&gt;
-&lt;th align=&quot;left&quot;&gt;Path&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;code&gt;sounkou-bioinfo.cas&lt;/code&gt;&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;Provenance &amp;amp; Storage&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;0.1.0&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;code&gt;off&lt;/code&gt;&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;a href=&quot;https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/cas&quot;&gt;&lt;code&gt;plugins/cas&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;code&gt;sounkou-bioinfo.quarto&lt;/code&gt;&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;Notebooks &amp;amp; Science&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;0.1.0&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;code&gt;off&lt;/code&gt;&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;a href=&quot;https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/quarto&quot;&gt;&lt;code&gt;plugins/quarto&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;code&gt;sounkou-bioinfo.tastefull&lt;/code&gt;&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;Visual Critique &amp;amp; Live Apps&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;0.1.0&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;code&gt;off&lt;/code&gt;&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;a href=&quot;https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/tastefull&quot;&gt;&lt;code&gt;plugins/tastefull&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;code&gt;sounkou-bioinfo.bio&lt;/code&gt;&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;Bioinformatics&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;1.0.0&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;code&gt;off&lt;/code&gt;&lt;/td&gt;
-&lt;td align=&quot;left&quot;&gt;&lt;a href=&quot;https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/bio&quot;&gt;&lt;code&gt;plugins/bio&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-</code></pre>
+<p>All five plugins share typed contracts and zero-coupling Chord registries (<code>QuartoEngines</code>, <code>QuartoMediaRenderers</code>, <code>TastefullCardRenderers</code>) while remaining independently toggleable.<sup class="footnote-ref"><a href="#fn-cas" id="fnref-cas" data-footnote-ref>2</a></sup></p>
+<table>
+<thead>
+<tr>
+<th align="left">Plugin</th>
+<th align="left">Category</th>
+<th align="left">Version</th>
+<th align="left">Default</th>
+<th align="left">Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>sounkou-bioinfo.cas</code></td>
+<td align="left">Provenance &amp; Storage</td>
+<td align="left">0.1.0</td>
+<td align="left"><code>off</code></td>
+<td align="left"><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/cas"><code>plugins/cas</code></a></td>
+</tr>
+<tr>
+<td align="left"><code>sounkou-bioinfo.quarto</code></td>
+<td align="left">Notebooks &amp; Science</td>
+<td align="left">0.1.0</td>
+<td align="left"><code>off</code></td>
+<td align="left"><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/quarto"><code>plugins/quarto</code></a></td>
+</tr>
+<tr>
+<td align="left"><code>sounkou-bioinfo.tastefull</code></td>
+<td align="left">Visual Critique &amp; Live Apps</td>
+<td align="left">0.1.0</td>
+<td align="left"><code>off</code></td>
+<td align="left"><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/tastefull"><code>plugins/tastefull</code></a></td>
+</tr>
+<tr>
+<td align="left"><code>sounkou-bioinfo.bio</code></td>
+<td align="left">Bioinformatics</td>
+<td align="left">1.0.0</td>
+<td align="left"><code>off</code></td>
+<td align="left"><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/bio"><code>plugins/bio</code></a></td>
+</tr>
+<tr>
+<td align="left"><code>sounkou-bioinfo.carolina-cloud</code></td>
+<td align="left">Cloud Compute</td>
+<td align="left">0.1.0</td>
+<td align="left"><code>off</code></td>
+<td align="left"><a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/carolina-cloud"><code>plugins/carolina-cloud</code></a></td>
+</tr>
+</tbody>
+</table>
 <div class="tabset">
 <h3 id="sec:cas">CAS</h3>
 <p><strong><code>sounkou-bioinfo.cas</code></strong> (<code>v0.1.0</code>) · <em>Provenance &amp; Storage</em> · <a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/cas">Browse source</a></p>
@@ -235,6 +244,18 @@ pi-roam plugin install ./pi-roam-studio/plugins/quarto --yes
 </ul>
 <p><strong>Requires:</strong> <code>pi.harness</code> <code>pi.transcript</code> <code>pi.sessions</code></p>
 <pre><code class="language-bash">pi-roam plugin on sounkou-bioinfo.bio
+</code></pre>
+<h3 id="sec:carolina-cloud">Carolina Cloud</h3>
+<p><strong><code>sounkou-bioinfo.carolina-cloud</code></strong> (<code>v0.1.0</code>) · <em>Cloud Compute</em> · <a href="https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/carolina-cloud">Browse source</a></p>
+<p>Life-sciences cloud compute (QEMU/KVM VMs and RStudio/Marimo/Genomics containers), Nextflow pipelines, S3 buckets, and billing projects with interactive Pi Roam setup dialogues and human approval cards for destructive/billable actions.</p>
+<ul>
+<li>Pure-TS REST client (zero shell-outs)</li>
+<li>Interactive API key setup card (0600 storage)</li>
+<li>Human approval cards for destructive &amp; billable calls</li>
+<li>VMs, Genomics containers, Nextflow, S3 buckets</li>
+</ul>
+<p><strong>Requires:</strong> <code>pi.harness</code></p>
+<pre><code class="language-bash">pi-roam plugin on sounkou-bioinfo.carolina-cloud
 </code></pre>
 </div>
 <h2 id="sec:architecture-amp-design-decisions">Architecture &amp; Design Decisions</h2>

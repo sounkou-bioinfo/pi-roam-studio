@@ -94,6 +94,28 @@
         "Extends Quarto & Tastefull"
       ],
       "preview": "assets/bio.png"
+    },
+    {
+      "name": "sounkou-bioinfo.carolina-cloud",
+      "title": "Carolina Cloud",
+      "version": "0.1.0",
+      "description": "Life-sciences cloud compute (QEMU/KVM VMs and RStudio/Marimo/Genomics containers), Nextflow pipelines, S3 buckets, and billing projects with interactive Pi Roam setup dialogues and human approval cards for destructive/billable actions.",
+      "requires": [
+        "pi.harness"
+      ],
+      "category": "Cloud Compute",
+      "path": "plugins/carolina-cloud",
+      "repoUrl": "https://github.com/sounkou-bioinfo/pi-roam-studio/tree/main/plugins/carolina-cloud",
+      "installAll": "pi-roam plugin install git:github.com/sounkou-bioinfo/pi-roam-studio --yes",
+      "installSingle": "git clone https://github.com/sounkou-bioinfo/pi-roam-studio.git && pi-roam plugin install ./pi-roam-studio/plugins/carolina-cloud --yes",
+      "toggleCmd": "pi-roam plugin on sounkou-bioinfo.carolina-cloud",
+      "highlights": [
+        "Pure-TS REST client (zero shell-outs)",
+        "Interactive API key setup card (0600 storage)",
+        "Human approval cards for destructive & billable calls",
+        "VMs, Genomics containers, Nextflow, S3 buckets"
+      ],
+      "preview": ""
     }
   ]
 }
