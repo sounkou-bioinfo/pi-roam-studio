@@ -62,8 +62,9 @@ function locateIgvMinJs(): string | null {
 const IGV_VIEW_CSP =
 	"default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: data: blob:; worker-src 'self' blob:; frame-ancestors 'self'";
 
-function renderIgvHostHtml(initialState: IgvBrowserState): string {
+function renderIgvHostHtml(initialState: IgvBrowserState, igvScript: string): string {
 	const safeJson = JSON.stringify(initialState).replace(/</g, "\\u003c");
+	const safeScript = igvScript.replace(/<\/script/gi, "<\\/script");
 	return `<!doctype html>
 <html lang="en">
 <head>
@@ -75,7 +76,7 @@ function renderIgvHostHtml(initialState: IgvBrowserState): string {
   #igv-root { padding: 8px; }
   #status { padding: 6px 10px; font-size: 12px; color: #475569; border-bottom: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; }
 </style>
-<script src="/x/${igvPlugin.name}/igv.min.js"></script>
+<script>${safeScript}</script>
 </head>
 <body>
 <div id="status"><span id="status-text">Initializing IGV.js…</span><span id="status-locus" style="font-family:monospace"></span></div>
@@ -166,25 +167,17 @@ export default defineFacet((host) => {
 	}
 
 	contribute(host, igvPlugin.id("http"), (self) => {
-		let cachedJs: Uint8Array | null = null;
+		let cachedJsText: string | null = null;
+		function getIgvScript(): string {
+			if (!cachedJsText) {
+				const p = locateIgvMinJs();
+				if (!p) throw new Error("igv.min.js not found");
+				cachedJsText = readFileSync(p, "utf8");
+			}
+			return cachedJsText;
+		}
 		self.contribute(Http, {
 			routes: {
-				[`GET /x/${igvPlugin.name}/igv.min.js`]: {
-					public: true,
-					handler: async () => {
-						if (!cachedJs) {
-							const p = locateIgvMinJs();
-							if (!p) return { kind: "error", status: 404, message: "igv.min.js not found" };
-							cachedJs = new Uint8Array(readFileSync(p));
-						}
-						return {
-							kind: "bytes",
-							body: cachedJs,
-							mime: "application/javascript; charset=utf-8",
-							headers: { "cache-control": "public, max-age=86400" },
-						};
-					},
-				},
 				[`GET /x/${igvPlugin.name}/view`]: {
 					public: true,
 					handler: async (req) => {
@@ -209,7 +202,7 @@ export default defineFacet((host) => {
 						return {
 							kind: "html",
 							status: 200,
-							body: renderIgvHostHtml(state),
+							body: renderIgvHostHtml(state, getIgvScript()),
 							headers,
 						};
 					},
