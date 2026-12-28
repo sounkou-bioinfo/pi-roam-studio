@@ -259,13 +259,8 @@ export default defineFacet((host) => {
 							return { kind: "error", status: 401, message: "Unauthorized" };
 						}
 						const chunks: Uint8Array[] = [];
-						if (req.body) {
-							const reader = req.body.getReader();
-							while (true) {
-								const { done, value } = await reader.read();
-								if (done) break;
-								if (value) chunks.push(value);
-							}
+						for await (const chunk of req.body(16 * 1024 * 1024)) {
+							chunks.push(chunk);
 						}
 						const svg = Buffer.concat(chunks).toString("utf8");
 						const waiter = pendingSnapshots.get(reqId);

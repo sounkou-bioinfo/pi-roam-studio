@@ -268,7 +268,14 @@ function IgvSidePane({ session, conversation }: SidePartProps<string | undefined
 					ref={iframeRef}
 					title="IGV.js Genome Browser"
 					src={viewUrl}
-					style={{ flex: 1, width: "100%", border: "none", background: "#ffffff" }}
+					style={{
+						flex: 1,
+						width: "100%",
+						minHeight: "calc(100vh - 120px)",
+						height: "100%",
+						border: "none",
+						background: "#ffffff",
+					}}
 				/>
 			) : (
 				<div style={{ padding: 16, fontSize: 13, opacity: 0.7 }}>Connecting to IGV.js…</div>
