@@ -1,0 +1,9 @@
+{
+  "name": "@sounkou-bioinfo/pi-roam-carolina-cloud",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "peerDependencies": {
+    "@earendil-works/pi-roam": ">=1.12.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "sounkou-bioinfo.carolina-cloud",
+  "version": "0.1.0",
+  "title": "Carolina Cloud",
+  "description": "Life-sciences cloud compute, Nextflow pipelines, and S3 storage for Pi Roam with interactive setup dialogues and human-in-the-loop approval cards for destructive and billable actions.",
+  "icon": "apps",
+  "requires": [
+    "pi.harness"
+  ],
+  "default": "off"
+}

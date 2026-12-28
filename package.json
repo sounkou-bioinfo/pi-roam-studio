@@ -13,7 +13,8 @@
       "plugins/cas",
       "plugins/quarto",
       "plugins/tastefull",
-      "plugins/bio"
+      "plugins/bio",
+      "plugins/carolina-cloud"
     ]
   },
   "scripts": {
